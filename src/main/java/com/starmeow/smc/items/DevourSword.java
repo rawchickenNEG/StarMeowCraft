@@ -50,13 +50,20 @@ public class DevourSword extends SwordItem {
     {
         ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
         builder.putAll(this.getDefaultAttributeModifiers(slot));
-        CompoundTag tag = stack.getOrCreateTag();
-        ListTag list = tag.getList("SMCWeaponStored", Tag.TAG_STRING);
         if (slot == EquipmentSlot.MAINHAND) {
             boolean isKnife = stack.is(ItemRegistry.DEVOUR_KNIFE.get());
-            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(UUID.fromString("68024817-4632-8753-1084-367954234584"), "atk_damage", list.size() * (isKnife ? Config.DEVOUR_KNIFE_ADD.get() : Config.DEVOUR_SWORD_ADD.get()), AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(UUID.fromString("68024817-4632-8753-1084-367954234584"), "atk_damage", getDevouredCount(stack) * (isKnife ? Config.DEVOUR_KNIFE_ADD.get() : Config.DEVOUR_SWORD_ADD.get()), AttributeModifier.Operation.ADDITION));
         }
         return builder.build();
+    }
+
+    public int getDevouredCount(ItemStack stack){
+        CompoundTag tag = stack.getTag();
+        if(tag != null){
+            ListTag list = tag.getList("SMCWeaponStored", Tag.TAG_STRING);
+            return list.size();
+        }
+        return 0;
     }
 
     public boolean overrideStackedOnOther(ItemStack itemStack, Slot p_150734_, ClickAction p_150735_, Player p_150736_) {
@@ -67,7 +74,7 @@ public class DevourSword extends SwordItem {
             ResourceLocation res = ForgeRegistries.ITEMS.getKey(selected.getItem());
             StringTag newID = StringTag.valueOf(res.toString());
             if(!list.contains(newID)){
-                if((selected.getItem() instanceof SwordItem && itemStack.is(ItemRegistry.DEVOUR_SWORD.get())) || (selected.is(TagKey.create(Registries.ITEM,new ResourceLocation("farmersdelight:tools/knives"))) && itemStack.is(ItemRegistry.DEVOUR_KNIFE.get()))){
+                if((selected.getItem() instanceof SwordItem && itemStack.is(ItemRegistry.DEVOUR_SWORD.get())) || ((selected.is(TagKey.create(Registries.ITEM,new ResourceLocation("farmersdelight:tools/knives"))) || selected.is(TagKey.create(Registries.ITEM,new ResourceLocation("forge:tools/knives")))) && itemStack.is(ItemRegistry.DEVOUR_KNIFE.get()))){
                     if(selected.is(ItemRegistry.ZENISH.get())){
                         p_150736_.displayClientMessage(Component.translatable("message.smc.devour_zenish"), true);
                         p_150736_.level().playSound(p_150736_, p_150736_.getOnPos(), SoundEvents.COD_DEATH, SoundSource.PLAYERS);
@@ -78,44 +85,20 @@ public class DevourSword extends SwordItem {
                     p_150736_.level().playSound(p_150736_, p_150736_.getOnPos(), SoundEvents.BUCKET_FILL_LAVA, SoundSource.PLAYERS);
                     return true;
                 }
-                //sword.getDefaultAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE);
             }else{
                 p_150736_.level().playSound(p_150736_, p_150736_.getOnPos(), SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, SoundSource.PLAYERS);
-
             }
         }
         return false;
     }
 
-    /*
-    @Override
-    public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
-        this.shootSword(stack, entity);
-        return super.onEntitySwing(stack, entity);
-    }
-    */
-
-    /*
-    @Override
-    public boolean hurtEnemy(ItemStack stack, LivingEntity entity, LivingEntity source) {
-        this.shootSword(stack, source);
-        return super.hurtEnemy(stack, entity, source);
-    }
-    */
-
-    public int getAddedAmount(Integer number){
-        int result = 0;
-        int n = 1;
-        int t = 0;
-        while(number > 0){
-            t++;
-            result += n;
-            if(t > 10){
-                n++;
-            }
-            number--;
-        }
-        return result;
+    public boolean isDevourable(ItemStack selected, ItemStack devouror){
+        CompoundTag tag = devouror.getOrCreateTag();
+        ListTag list = tag.getList("SMCWeaponStored", Tag.TAG_STRING);
+        ResourceLocation res = ForgeRegistries.ITEMS.getKey(selected.getItem());
+        StringTag newID = StringTag.valueOf(res.toString());
+        boolean devourable = (selected.getItem() instanceof SwordItem && devouror.is(ItemRegistry.DEVOUR_SWORD.get())) || ((selected.is(TagKey.create(Registries.ITEM,new ResourceLocation("farmersdelight:tools/knives"))) || selected.is(TagKey.create(Registries.ITEM,new ResourceLocation("forge:tools/knives")))) && devouror.is(ItemRegistry.DEVOUR_KNIFE.get()));
+        return !list.contains(newID) && devourable;
     }
 
     @Override

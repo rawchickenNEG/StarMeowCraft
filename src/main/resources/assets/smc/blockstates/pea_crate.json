@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "smc:block/pea_crate"
+    },
+    "type=double": {
+      "model": "smc:block/pea_crate_double"
+    },
+    "type=top": {
+      "model": "smc:block/pea_crate_top"
+    }
+  }
+}

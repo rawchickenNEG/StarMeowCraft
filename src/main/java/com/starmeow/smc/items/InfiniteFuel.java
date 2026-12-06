@@ -20,6 +20,8 @@ public class InfiniteFuel extends TippedItems {
 
     @Override
     public ItemStack getCraftingRemainingItem(ItemStack stack) {
-        return stack.copy();
+        ItemStack newStack = stack.copy();
+        newStack.setCount(1);
+        return newStack;
     }
 }

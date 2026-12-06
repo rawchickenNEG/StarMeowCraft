@@ -83,7 +83,8 @@ public class BlocktagProvider extends BlockTagsProvider {
 
         this.tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(
-                        BlockRegistry.BROCCOLI_CRATE_BLOCK.get()
+                        BlockRegistry.BROCCOLI_CRATE_BLOCK.get(),
+                        BlockRegistry.PEA_CRATE_BLOCK.get()
                 );
 
         this.tag(BlockTags.NEEDS_IRON_TOOL)

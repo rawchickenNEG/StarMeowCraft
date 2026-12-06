@@ -1,5 +1,24 @@
 SMC 1.20.1 Changelog
 
+-1.2.2
+    Add Cauliflower.
+    Add tag for Zincite items and several food items.
+    Change Chop Protection from hurt event to damage event.
+    Change Frostium Ingot and Raw Frostium texture.
+    Change Catburger looting chance.
+    Change Infinite Fuel stack size to 1.
+    Change The Uniforged (Devour Sword) translation name and descriptions.
+    Change Uniforged (Devour Sword) config descriptions.
+    Change Spore Bud item description.
+    The Uniforged (Devour Sword) becoming powerful now.
+    Devour Sword and Knife, Template Shroud will add tooltip for absorbable items when holding devouror item.
+    Fox Tail will not immune damage with Bypass Invulnerability tag.
+    Fix Blooming Effect crashing game bug when effect on cocoa bean plants.
+    Fix KnifeUseCloverBlacklist config get empty list bug when define as false.
+    Fix Infinite Fuel self duplicating bug.
+    Love effect will speed up baby animals growing.
+    Potato Server block can use Shears item and Bone Meal item to change block model.
+    Update several blocks and items texture.
 -1.2.1
     Add description for Potato Server and Ancient Smithing Table.
     Change Automatic Device texture.

@@ -30,6 +30,9 @@ public class ItemRegistry {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, StarMeowCraft.MODID);
 
     public static final RegistryObject<Item> BROCCOLI = ITEMS.register("broccoli", () -> new Item(defaultBuilder().food((new FoodProperties.Builder()).nutrition(4).saturationMod(0.4f).build())));
+    public static final RegistryObject<Item> CAULIFLOWER = ITEMS.register("cauliflower", () -> new Item(defaultBuilder().food((new FoodProperties.Builder()).nutrition(4).saturationMod(0.4f)
+            .effect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 200, 0), 1.0F)
+            .build())));
     public static final RegistryObject<Item> BROCCOLI_SEED = ITEMS.register("broccoli_seeds", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_PLANT_BLOCK.get(),defaultBuilder()));
     public static final RegistryObject<Item> CHOCOLATE = ITEMS.register("chocolate", () -> new Item(defaultBuilder().food((new FoodProperties.Builder()).nutrition(6).saturationMod(0.5f).build())));
     public static final RegistryObject<Item> GOLDEN_BROCCOLI = ITEMS.register("golden_broccoli", () -> new Item(defaultBuilder().food((new FoodProperties.Builder()).nutrition(6).saturationMod(1.2f)
@@ -112,6 +115,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item> GIANT_CARROT = ITEMS.register("giant_carrot", () -> new Item(defaultBuilder().food((new FoodProperties.Builder()).nutrition(20).saturationMod(0.65f).build())));
 
     public static final RegistryObject<Item> BROCCOLI_CRATE = ITEMS.register("broccoli_crate", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_CRATE_BLOCK.get(), defaultBuilder()));
+    public static final RegistryObject<Item> PEA_CRATE = ITEMS.register("pea_crate", () -> new ItemNameBlockItem(BlockRegistry.PEA_CRATE_BLOCK.get(), defaultBuilder()));
     public static final RegistryObject<Item> CLOUD = ITEMS.register("cloud", () -> new ItemNameBlockItem(BlockRegistry.CLOUD.get(), defaultBuilder()));
     public static final RegistryObject<Item> CIRRUS_CLOUD = ITEMS.register("cirrus_cloud", () -> new ItemNameBlockItem(BlockRegistry.CIRRUS_CLOUD.get(), defaultBuilder()));
     public static final RegistryObject<Item> THIN_CLOUD = ITEMS.register("thin_cloud", () -> new ItemNameBlockItem(BlockRegistry.THIN_CLOUD.get(), defaultBuilder()));
@@ -361,7 +365,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item> BROCCOLI_BOOTS = ITEMS.register("broccoli_boots", () -> new BroccoliArmorItems(ArmorTier.BROCCOLI, ArmorItem.Type.BOOTS, defaultBuilder()));
     public static final RegistryObject<Item> BROCCOLI_FISHING_ROD = ITEMS.register("broccoli_fishing_rod", () -> new BroccoliFishingRod(defaultBuilder().durability(400)));
     public static final RegistryObject<Item> BROCCOLI_BOMB = ITEMS.register("broccoli_bomb", () -> new BroccoliBoom(defaultBuilder()));
-    public static final RegistryObject<Item> INFINITE_FUEL = ITEMS.register("infinite_fuel", () -> new InfiniteFuel(defaultBuilder().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> INFINITE_FUEL = ITEMS.register("infinite_fuel", () -> new InfiniteFuel(defaultBuilder().rarity(Rarity.UNCOMMON).stacksTo(1)));
 
     public static final RegistryObject<Item> PERKIN_SPEAR = ITEMS.register("perkin_spear", () -> new PerkinSpear(defaultBuilder().durability(350)));
     public static final RegistryObject<Item> PERKIN_AXE = ITEMS.register("perkin_axe", () -> new AxeItem(ItemTier.PERKIN, 5, -3.0F, defaultBuilder()));

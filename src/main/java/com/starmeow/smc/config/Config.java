@@ -43,12 +43,14 @@ public class Config
     public static final String BAD_APPLE = "BadApple";
     public static ForgeConfigSpec.IntValue BAD_APPLE_RATE;
     public static ForgeConfigSpec.IntValue BAD_APPLE_RATE_WITH_EFFECT;
-    public static final String DEVOUR_SWORD = "DevourSword";
+    public static final String DEVOUR_SWORD = "TheUniforged(DevourSword)";
     public static ForgeConfigSpec.BooleanValue DEVOUR_SWORD_SHOOT;
     public static ForgeConfigSpec.DoubleValue DEVOUR_SWORD_ADD;
     public static ForgeConfigSpec.DoubleValue DEVOUR_SWORD_SHOOT_DAMAGE;
     public static ForgeConfigSpec.IntValue DEVOUR_SWORD_UPGRADE;
     public static ForgeConfigSpec.IntValue DEVOUR_SWORD_MAX;
+    public static final String ZENISH = "Zenish";
+    public static ForgeConfigSpec.DoubleValue ZENISH_SHOOT_DAMAGE;
     public static final String DEVOUR_KNIFE = "DevourKnife";
     public static ForgeConfigSpec.DoubleValue DEVOUR_KNIFE_ADD;
     public static final String DIVINE_HALO = "DivineHalo";
@@ -211,7 +213,7 @@ public class Config
                 .define("ShootingSwords", true);
         DEVOUR_SWORD_ADD = COMMON_BUILDER.comment("Define the amount of damage increased by each sword.")
                 .defineInRange("DamageAdd", 0.5, 0, Double.MAX_VALUE);
-        DEVOUR_SWORD_SHOOT_DAMAGE = COMMON_BUILDER.comment("Define the percentage of damage inherited from Devour Sword (Devoured sword number * damage inherit * damage add).")
+        DEVOUR_SWORD_SHOOT_DAMAGE = COMMON_BUILDER.comment("Define the percentage of damage inherited by flying swords from Devour Sword (Devoured sword number * damage inherit * damage add).")
                 .defineInRange("DamageInherit", 0.5, 0, Double.MAX_VALUE);
         DEVOUR_SWORD_UPGRADE = COMMON_BUILDER.comment("Define the sword amount requirement for increase the shooting sword amount.")
                 .defineInRange("UpgradeAmount", 9, 0, Integer.MAX_VALUE);
@@ -640,20 +642,24 @@ public class Config
 
         easterBunnyEggItems = BuiltInRegistries.ITEM.stream().filter(item -> item instanceof SpawnEggItem).toList();
 
-        if(!whitelistSwordItemsByID.isEmpty()){
+        List<Item> baseItems = KNIFE_USE_CLOVER_BLACKLIST.get()
+                ? whitelistItems
+                : BuiltInRegistries.ITEM.stream().toList();
+
+        if (whitelistSwordItemsByID.isEmpty()) {
+            whitelistSwordItems = baseItems.stream()
+                    .filter(item -> !blacklistSwordItemsByID.contains(item))
+                    .toList();
+        } else {
             whitelistSwordItems = whitelistSwordItemsByID.stream().toList();
-        }else{
-            if (KNIFE_USE_CLOVER_BLACKLIST.get()) {
-                whitelistSwordItems = whitelistItems.stream().filter(item -> !blacklistSwordItemsByID.contains(item)).toList();
-            }
         }
 
-        if(!whitelistKnifeItemsByID.isEmpty()){
+        if (whitelistKnifeItemsByID.isEmpty()) {
+            whitelistKnifeItems = baseItems.stream()
+                    .filter(item -> !blacklistKnifeItemsByID.contains(item))
+                    .toList();
+        } else {
             whitelistKnifeItems = whitelistKnifeItemsByID.stream().toList();
-        }else{
-            if (KNIFE_USE_CLOVER_BLACKLIST.get()) {
-                whitelistKnifeItems = whitelistItems.stream().filter(item -> !blacklistKnifeItemsByID.contains(item)).toList();
-            }
         }
 
         if(!whitelistFoodItemsByID.isEmpty()){

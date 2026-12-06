@@ -63,29 +63,56 @@ public class ItemtagProvider extends ItemTagsProvider {
                 .add(ItemRegistry.BROCCOLI_SEED.get())
                 .add(ItemRegistry.PEA.get());
         this.tag(ForgeTags.CROPS)
-                .add(ItemRegistry.BROCCOLI.get())
-                .add(ItemRegistry.PEA.get())
-                .add(ItemRegistry.PEA_POD.get());
+                .add(
+                        ItemRegistry.BROCCOLI.get(),
+                        ItemRegistry.CAULIFLOWER.get(),
+                        ItemRegistry.PEA.get(),
+                        ItemRegistry.PEA_POD.get()
+                );
         this.tag(ForgeTags.VEGETABLES)
-                .add(ItemRegistry.BROCCOLI.get())
-                .add(ItemRegistry.PEA.get());
+                .add(
+                        ItemRegistry.BROCCOLI.get(),
+                        ItemRegistry.CAULIFLOWER.get(),
+                        ItemRegistry.PUMPKIN_PILE.get(),
+                        ItemRegistry.PEA.get()
+                );
+        this.tag(ForgeTags.FRUITS)
+                .add(
+                        ItemRegistry.FROST_BERRIES.get(),
+                        ItemRegistry.MELON_HALF.get()
+                );
         this.tag(ForgeTags.INGOTS)
-                .add(ItemRegistry.PERKIN_INGOT.get())
-                .add(ItemRegistry.FROSTIUM_INGOT.get());
+                .add(ItemRegistry.PERKIN_INGOT.get(),
+                        ItemRegistry.FROSTIUM_INGOT.get(),
+                        ItemRegistry.ZINC_INGOT.get()
+                );
         this.tag(ForgeTags.NUGGETS)
-                .add(ItemRegistry.PERKIN_NUGGET.get())
-                .add(ItemRegistry.FROSTIUM_NUGGET.get());
+                .add(ItemRegistry.PERKIN_NUGGET.get(),
+                        ItemRegistry.FROSTIUM_NUGGET.get(),
+                        ItemRegistry.ZINC_NUGGET.get()
+                );
         this.tag(ForgeTags.STORAGE_BLOCKS)
-                .add(ItemRegistry.PERKIN_BLOCK.get())
-                .add(ItemRegistry.FROSTIUM_BLOCK.get());
+                .add(
+                        ItemRegistry.FROSTIUM_BLOCK.get(),
+                        ItemRegistry.FROSTIUM_BLOCK.get(),
+                        ItemRegistry.ZINC_BLOCK.get()
+                );
         this.tag(ForgeTags.RAW_MATERIALS)
-                .add(ItemRegistry.RAW_FROSTIUM.get())
-                .add(ItemRegistry.RAW_PERKIN.get());
+                .add(
+                        ItemRegistry.RAW_PERKIN.get(),
+                        ItemRegistry.RAW_FROSTIUM.get(),
+                        ItemRegistry.RAW_ZINC.get()
+                );
         this.tag(ForgeTags.ORES)
-                .add(ItemRegistry.PERKIN_ORE.get())
-                .add(ItemRegistry.FROSTIUM_ORE.get())
-                .add(ItemRegistry.DEEPSLATE_PERKIN_ORE.get())
-                .add(ItemRegistry.BLUE_ICE_FROSTIUM_ORE.get());
+                .add(
+                        ItemRegistry.PERKIN_ORE.get(),
+                        ItemRegistry.FROSTIUM_ORE.get(),
+                        ItemRegistry.DEEPSLATE_PERKIN_ORE.get(),
+                        ItemRegistry.BLUE_ICE_FROSTIUM_ORE.get(),
+                        ItemRegistry.ZINC_ORE.get(),
+                        ItemRegistry.END_ZINC_ORE.get(),
+                        ItemRegistry.TUFF_ZINC_ORE.get()
+                );
         this.tag(MCTags.TRIMMABLE_ARMOR)
                 .add(ItemRegistry.FROSTIUM_HELMET.get())
                 .add(ItemRegistry.BROCCOLI_BOOTS.get())
@@ -97,28 +124,44 @@ public class ItemtagProvider extends ItemTagsProvider {
         this.tag(MCTags.ARROWS)
                 .add(ItemRegistry.FROST_ARROW.get());
         this.tag(FDTags.FD_KNIFES)
-                .add(ItemRegistry.CLEAVER.get())
-                .add(ItemRegistry.DEVOUR_KNIFE.get())
-                .add(ItemRegistry.SWISS_ARMY_KNIFE.get())
-                .add(ItemRegistry.DIAMOND_SWISS_ARMY_KNIFE.get())
-                .add(ItemRegistry.NETHERITE_SWISS_ARMY_KNIFE.get());
+                .add(
+                        ItemRegistry.CLEAVER.get(),
+                        ItemRegistry.DEVOUR_KNIFE.get(),
+                        ItemRegistry.SWISS_ARMY_KNIFE.get(),
+                        ItemRegistry.DIAMOND_SWISS_ARMY_KNIFE.get(),
+                        ItemRegistry.NETHERITE_SWISS_ARMY_KNIFE.get()
+                );
         this.tag(ForgeTags.FG_KNIFES)
                 .add(ItemRegistry.CLEAVER.get())
                 .add(ItemRegistry.DEVOUR_KNIFE.get())
                 .add(ItemRegistry.SWISS_ARMY_KNIFE.get())
                 .add(ItemRegistry.DIAMOND_SWISS_ARMY_KNIFE.get())
                 .add(ItemRegistry.NETHERITE_SWISS_ARMY_KNIFE.get());
+        this.tag(ForgeTags.RAW_FISHES)
+                .add(
+                        ItemRegistry.SALT_FISH.get(),
+                        ItemRegistry.RAW_SALT_FISH_SLICE.get()
+                );
+        this.tag(ForgeTags.COOKED_FISHES)
+                .add(
+                        ItemRegistry.COOKED_SALT_FISH.get(),
+                        ItemRegistry.COOKED_SALT_FISH_SLICE.get()
+                );
         this.tag(MCTags.TRIM_MATERIALS)
-                .add(ItemRegistry.PERKIN_INGOT.get())
-                .add(ItemRegistry.FROSTIUM_INGOT.get())
-                .add(ItemRegistry.PERFROSTITE_INGOT.get())
-                .add(ItemRegistry.BROCCOLI.get())
-                .add(ItemRegistry.CHICKEN_CHOP.get())
-                .add(ItemRegistry.RAINBOW_CHIP.get());
+                .add(
+                        ItemRegistry.PERKIN_INGOT.get(),
+                        ItemRegistry.FROSTIUM_INGOT.get(),
+                        ItemRegistry.PERFROSTITE_INGOT.get(),
+                        ItemRegistry.BROCCOLI.get(),
+                        ItemRegistry.CHICKEN_CHOP.get(),
+                        ItemRegistry.RAINBOW_CHIP.get()
+                );
         this.tag(MCTags.TRIM_TEMPLATES)
-                .add(ItemRegistry.IRON_ARMOR_TRIM_SMITHING_TEMPLATE.get())
-                .add(ItemRegistry.NETHERITE_ARMOR_TRIM_SMITHING_TEMPLATE.get())
-                .add(ItemRegistry.CHOP_ARMOR_TRIM_SMITHING_TEMPLATE.get());
+                .add(
+                        ItemRegistry.IRON_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                        ItemRegistry.NETHERITE_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                        ItemRegistry.CHOP_ARMOR_TRIM_SMITHING_TEMPLATE.get()
+                    );
         this.tag(SMCTags.CLOUD)
                 .add(
                         ItemRegistry.CLOUD.get(),

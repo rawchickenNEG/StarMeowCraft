@@ -21,6 +21,7 @@
     "ItemEntityMixin",
     "ItemMixin",
     "ItemStackMixin",
+    "LivingEntityInvoker",
     "LivingEntityMixin",
     "MixinBoat",
     "MixinBoatType",

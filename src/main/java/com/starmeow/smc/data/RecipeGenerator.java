@@ -172,6 +172,17 @@ public class RecipeGenerator extends RecipeProvider {
                 .requires(ItemRegistry.BROCCOLI_CRATE.get())
                 .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
                 .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.BROCCOLI.get() + "_from_crate"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemRegistry.PEA_CRATE.get())
+                .pattern("111")
+                .pattern("111")
+                .pattern("111")
+                .define('1', ItemRegistry.PEA.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.PEA.get()))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.PEA_CRATE.get().toString()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemRegistry.PEA.get(), 9)
+                .requires(ItemRegistry.PEA_CRATE.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.PEA.get() + "_from_crate"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemRegistry.SPICY_FIRED_RICE.get())
                 .requires(Items.TORCHFLOWER_SEEDS)
                 .requires(Items.BLAZE_POWDER)

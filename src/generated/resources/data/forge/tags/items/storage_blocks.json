@@ -1,6 +1,7 @@
 {
   "values": [
-    "smc:perkin_block",
-    "smc:frostium_block"
+    "smc:frostium_block",
+    "smc:frostium_block",
+    "smc:zinc_block"
   ]
 }

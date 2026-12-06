@@ -21,6 +21,9 @@ public class ForgeTags {
     public static final TagKey<Item> RAW_MATERIALS = forgeItemTag("raw_materials");
     public static final TagKey<Item> FG_KNIFES = forgeItemTag("tools/knives");
     public static final TagKey<Item> BERRIES = forgeItemTag("berries");
+    public static final TagKey<Item> FRUITS = forgeItemTag("fruits");
+    public static final TagKey<Item> RAW_FISHES = forgeItemTag("raw_fishes");
+    public static final TagKey<Item> COOKED_FISHES = forgeItemTag("cooked_fishes");
 
     private static TagKey<Item> forgeItemTag(String path) {
         return ItemTags.create(new ResourceLocation("forge", path));

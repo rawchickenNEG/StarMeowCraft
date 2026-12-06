@@ -17,6 +17,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BlockGetter;
@@ -73,6 +74,19 @@ public class PotatoServerBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
+        int potato_state = state.getValue(POTATO_STATE);
+        if (player.getItemInHand(hand).is(Items.BONE_MEAL) && potato_state == 0){
+            BlockState newState = state.setValue(POTATO_STATE, 1);
+            level.setBlock(pos, newState, Block.UPDATE_ALL);
+            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.BONE_MEAL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            return InteractionResult.CONSUME;
+        }
+        if (player.getItemInHand(hand).is(Items.SHEARS) && potato_state == 1){
+            BlockState newState = state.setValue(POTATO_STATE, 0);
+            level.setBlock(pos, newState, Block.UPDATE_ALL);
+            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
+            return InteractionResult.CONSUME;
+        }
         boolean active = !state.getValue(ACTIVE);
         BlockState newState = state.setValue(ACTIVE, active);
         level.setBlock(pos, newState, Block.UPDATE_ALL);

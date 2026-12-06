@@ -25,12 +25,18 @@ public class LoveEffect extends MobEffect {
                 serverLevel.sendParticles(ParticleTypes.HEART, entity.getX() + sin, entity.getY() + entity.getBbHeight(), entity.getZ() + cos, 1, 0, 0, 0, 0);
             }
         }
-        if(entity instanceof Animal animal && animal.getInLoveTime() < 1){
-            if(animal.getAge() >= 0){
-                animal.setAge(Math.max(animal.getAge() - (int) Math.pow(2, amplifier), 0));
-                animal.setInLoveTime(600);
+        if(entity instanceof Animal animal){
+            if(animal.getInLoveTime() < 1){
+                if(animal.getAge() > 0){
+                    animal.setAge(Math.max(animal.getAge() - (int) Math.pow(2, amplifier), 0));
+                    animal.setInLoveTime(600);
+                }
             }
-
+            if(animal.isBaby()){
+                if(animal.getAge() < 0){
+                    animal.setAge(Math.min(animal.getAge() + (int) Math.pow(2, amplifier), 0));
+                }
+            }
         }
 
     }

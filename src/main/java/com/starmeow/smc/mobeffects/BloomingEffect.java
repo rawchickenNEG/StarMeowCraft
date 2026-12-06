@@ -24,8 +24,10 @@ public class BloomingEffect extends MobEffect {
                 if(Math.round(BlockHelper.getBlockPosDistance(tmpPos, pos)) <= r){
                     BlockState state = serverLevel.getBlockState(tmpPos);
                     if(state.getBlock() instanceof BonemealableBlock plant && p_19467_.getRandom().nextInt(100) <= 50){
-                        serverLevel.levelEvent(3009, tmpPos, 0);
-                        plant.performBonemeal(serverLevel, p_19467_.getRandom(), tmpPos, serverLevel.getBlockState(tmpPos));
+                        if (plant.isValidBonemealTarget(serverLevel, tmpPos, serverLevel.getBlockState(tmpPos), true) && plant.isBonemealSuccess(serverLevel, p_19467_.getRandom(), tmpPos, serverLevel.getBlockState(tmpPos))) {
+                            serverLevel.levelEvent(3009, tmpPos, 0);
+                            plant.performBonemeal(serverLevel, p_19467_.getRandom(), tmpPos, serverLevel.getBlockState(tmpPos));
+                        }
                     }
                 }
             }

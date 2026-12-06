@@ -3,6 +3,9 @@
     "smc:perkin_ore",
     "smc:frostium_ore",
     "smc:deepslate_perkin_ore",
-    "smc:blue_ice_frostium_ore"
+    "smc:blue_ice_frostium_ore",
+    "smc:zinc_ore",
+    "smc:end_zinc_ore",
+    "smc:tuff_zinc_ore"
   ]
 }

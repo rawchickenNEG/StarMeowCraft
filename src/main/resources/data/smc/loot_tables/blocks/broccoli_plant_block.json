@@ -70,6 +70,22 @@
           }
         }
       ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.02,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "smc": "minecraft:cauliflower"
+        }
+      ]
     }
   ],
   "functions": [

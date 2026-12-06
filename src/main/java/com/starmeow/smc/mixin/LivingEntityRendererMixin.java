@@ -29,7 +29,8 @@ public abstract class LivingEntityRendererMixin {
             at = @At("HEAD")
     )
     private void smc$rootAnimation(LivingEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, CallbackInfo ci) {
-        float time = entity.level().getGameTime() + partialTicks;
+        float time = (entity.level().getGameTime() % 72000L) + partialTicks;;
+
         boolean affected = !entity.level().getEntitiesOfClass(LivingEntity.class, entity.getBoundingBox().inflate(16), nearby -> nearby.hasEffect(PotionEffectRegistry.OHH_YE_YE.get())).isEmpty();
         if (!affected) return;
 

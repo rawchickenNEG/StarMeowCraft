@@ -9,6 +9,7 @@ import com.starmeow.smc.init.EntityTypeRegistry;
 import com.starmeow.smc.init.ItemRegistry;
 import com.starmeow.smc.items.DevourSword;
 import com.starmeow.smc.items.Zenish;
+import com.starmeow.smc.mixin.LivingEntityInvoker;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -182,6 +183,30 @@ public class EntityHelper {
         sword.launchFromRotation(entity, 1.0F, 25.0F, selectedTarget);
         sword.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(damage);
         level.addFreshEntity(sword);
+    }
+
+    public static void attackWithStack(ServerPlayer player, LivingEntity target, ItemStack weapon) {
+        if (weapon.isEmpty() || target == player || !target.isAlive()
+                || !player.isAlive() || player.isSpectator()
+                || target.level() != player.level()) {
+            return;
+        }
+        var inventory = player.getInventory();
+        int slot = inventory.selected;
+        ItemStack originalMainHand = inventory.getItem(slot);
+        float extraDamage = 0;
+        if(originalMainHand.getItem() instanceof DevourSword devourSword){
+            extraDamage = (float) (devourSword.getDevouredCount(originalMainHand) * Config.DEVOUR_SWORD_ADD.get() * Config.DEVOUR_SWORD_SHOOT_DAMAGE.get());
+        }
+        LivingEntityInvoker access = (LivingEntityInvoker) player;
+        try {
+            inventory.setItem(slot, weapon.copy());
+            access.invokeDetectEquipmentUpdates();
+            target.hurt(player.damageSources().playerAttack(player), (float)player.getAttribute(Attributes.ATTACK_DAMAGE).getValue() + extraDamage);
+        } finally {
+            inventory.setItem(slot, originalMainHand);
+            access.invokeDetectEquipmentUpdates();
+        }
     }
 
     public static void shootExcaliburSwordProjectile(ItemStack stack, LivingEntity entity){

@@ -1,5 +1,8 @@
 package com.starmeow.smc.entities;
 
+import com.starmeow.smc.config.Config;
+import com.starmeow.smc.helper.EntityHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -343,26 +346,15 @@ public class ThrownSwordEntity extends PathfinderMob implements ItemSupplier {
 
     private void hurtTargetBySword(LivingEntity target) {
         target.invulnerableTime = 0;
-        if(this.getOwner() instanceof Player player){
-            target.setLastHurtByPlayer(player);
+        if(this.getOwner() instanceof ServerPlayer player){
             if(this.fixedDamage){
-                target.hurt(player.damageSources().playerAttack(player), (float)player.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
-                return;
+                target.hurt(player.damageSources().playerAttack(player), (float)(player.getAttribute(Attributes.ATTACK_DAMAGE).getValue()));
+            }else{
+                ItemStack weapon = this.getMainHandItem();
+                EntityHelper.attackWithStack(player, target, weapon);
             }
-        }
-        boolean success = this.doHurtTarget(target);
-
-        ItemStack weapon = this.getMainHandItem();
-
-        if (weapon.getItem() instanceof SwordItem sword) {
-            sword.hurtEnemy(weapon, target, this.getOwner() != null ? this.getOwner() : this);
-
-            if (this.getOwner() instanceof Player player) {
-                sword.onLeftClickEntity(weapon, player, target);
-            }
-        }
-        if (success && this.owner instanceof Player player) {
-            target.setLastHurtByPlayer(player);
+        }else{
+            this.doHurtTarget(target);
         }
     }
 

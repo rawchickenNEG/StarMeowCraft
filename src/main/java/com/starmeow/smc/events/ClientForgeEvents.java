@@ -11,16 +11,19 @@ import com.starmeow.smc.init.NetworkRegistry;
 import com.starmeow.smc.init.PotionEffectRegistry;
 import com.starmeow.smc.items.AutomaticDeviceItem;
 import com.starmeow.smc.items.DevourSword;
+import com.starmeow.smc.items.TemplateShroud;
 import com.starmeow.smc.mixin.MinecraftInvoker;
 import com.starmeow.smc.packet.EndBoatControlPacket;
 import com.starmeow.smc.packet.SwordSlashC2S;
 import com.starmeow.smc.packet.WingBoostC2S;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -31,12 +34,14 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -126,6 +131,25 @@ public class ClientForgeEvents {
             }
 
 
+        }
+    }
+
+    @SubscribeEvent
+    public static void addTooltipPlantableFoods(ItemTooltipEvent event) {
+        Player player = event.getEntity();
+        if(player != null){
+            ItemStack devourer = player.getMainHandItem();
+            ItemStack stack = event.getItemStack();
+            if (devourer.getItem() instanceof DevourSword devourSword) {
+                if(devourSword.isDevourable(stack, devourer)){
+                    event.getToolTip().add(Component.translatable("tooltip.smc.devourable").withStyle(ChatFormatting.LIGHT_PURPLE));
+                }
+            }
+            if (devourer.getItem() instanceof TemplateShroud shroud) {
+                if(shroud.isDevourable(stack, devourer)){
+                    event.getToolTip().add(Component.translatable("tooltip.smc.absorbable").withStyle(ChatFormatting.LIGHT_PURPLE));
+                }
+            }
         }
     }
 

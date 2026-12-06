@@ -80,19 +80,6 @@ public class AttackEvents {
 
         if (!level.isClientSide()){
             //减伤相关
-            //姬排保护减伤
-            if(event.getEntity() instanceof Player player && player.hasEffect(PotionEffectRegistry.CHOP_PROTECTION.get()) && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)){
-                int foodLevel = player.getFoodData().getFoodLevel();
-                float damage = event.getAmount();
-                if(damage >= foodLevel){
-                    damage -= foodLevel;
-                    player.getFoodData().setFoodLevel(0);
-                    event.setAmount(damage);
-                } else {
-                    player.getFoodData().setFoodLevel(foodLevel - (int)damage);
-                    event.setCanceled(true);
-                }
-            }
 
             //凌空之冠减伤
             if(event.getEntity().getItemBySlot(EquipmentSlot.HEAD).is(ItemRegistry.DIVINE_HALO.get()) || CuriosHelper.hasCharm(event.getEntity(), ItemRegistry.DIVINE_HALO.get())){
@@ -338,6 +325,23 @@ public class AttackEvents {
         }
         }
     }
+
+    @SubscribeEvent
+    public static void onLivingDamage(LivingDamageEvent event) {
+        //姬排保护减伤
+        if(event.getEntity() instanceof Player player && player.hasEffect(PotionEffectRegistry.CHOP_PROTECTION.get()) && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)){
+            int foodLevel = player.getFoodData().getFoodLevel();
+            float damage = event.getAmount();
+            if(damage >= foodLevel){
+                damage -= foodLevel;
+                player.getFoodData().setFoodLevel(0);
+                event.setAmount(damage);
+            } else {
+                player.getFoodData().setFoodLevel(foodLevel - (int)damage);
+                event.setCanceled(true);
+            }
+        }
+    }
     @SubscribeEvent
     public static void onAttackEntityForShootSword(AttackEntityEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
@@ -391,11 +395,14 @@ public class AttackEvents {
         }
         //狐尾吸收伤害
         if(entity instanceof Player player && CuriosHelper.hasCharm(player, ItemRegistry.FOX_TAIL.get()) && !player.getCooldowns().isOnCooldown(ItemRegistry.FOX_TAIL.get())){
-            ItemStack tail = CuriosHelper.getCharm(player, ItemRegistry.FOX_TAIL.get());
-            CompoundTag tag = tail.getOrCreateTag();
-            tag.putFloat("SMCTailAtkDamage", event.getAmount());
-            player.getCooldowns().addCooldown(ItemRegistry.FOX_TAIL.get(), 600);
-            event.setCanceled(true);
+            DamageSource damageSource = event.getSource();
+            if(!damageSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY)){
+                ItemStack tail = CuriosHelper.getCharm(player, ItemRegistry.FOX_TAIL.get());
+                CompoundTag tag = tail.getOrCreateTag();
+                tag.putFloat("SMCTailAtkDamage", event.getAmount());
+                player.getCooldowns().addCooldown(ItemRegistry.FOX_TAIL.get(), 600);
+                event.setCanceled(true);
+            }
         }
         //狐尾释放伤害
         if(event.getSource().getEntity() instanceof Player player && CuriosHelper.hasCharm(player, ItemRegistry.FOX_TAIL.get())){

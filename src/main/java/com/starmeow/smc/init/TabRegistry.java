@@ -51,6 +51,7 @@ public class TabRegistry {
                 output.accept(ItemRegistry.RAINBOW_CHIP.get());
                 output.accept(ItemRegistry.BROCCOLI.get());
                 output.accept(ItemRegistry.BROCCOLI_CRATE.get());
+                output.accept(ItemRegistry.CAULIFLOWER.get());
                 output.accept(ItemRegistry.CHICKEN_CHOP.get());
                 output.accept(ItemRegistry.SALT_FISH.get());
                 output.accept(ItemRegistry.SALT_FISH_BUCKET.get());
@@ -133,12 +134,14 @@ public class TabRegistry {
             .displayItems((parameters, output) -> {
                 output.accept(ItemRegistry.BROCCOLI.get());
                 output.accept(ItemRegistry.GOLDEN_BROCCOLI.get());
+                output.accept(ItemRegistry.CAULIFLOWER.get());
                 output.accept(ItemRegistry.CHOCOLATE.get());
                 output.accept(ItemRegistry.ICE_TEA.get());
                 output.accept(ItemRegistry.CHOCLIZ.get());
                 output.accept(ItemRegistry.CHOCLIZ_BERRY.get());
                 output.accept(ItemRegistry.PEA.get());
                 output.accept(ItemRegistry.PEA_POD.get());
+                output.accept(ItemRegistry.PEA_CRATE.get());
 
                 output.accept(ItemRegistry.BROCCOLI_LOLLIPOP.get());
                 output.accept(ItemRegistry.FROST_LOLLIPOP.get());

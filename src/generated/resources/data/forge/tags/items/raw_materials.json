@@ -1,6 +1,7 @@
 {
   "values": [
+    "smc:raw_perkin",
     "smc:raw_frostium",
-    "smc:raw_perkin"
+    "smc:raw_zinc"
   ]
 }

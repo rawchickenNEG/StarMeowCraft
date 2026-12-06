@@ -41,6 +41,7 @@ public class BlockRegistry {
     public static final RegistryObject<Block> RAINBOW_CAKE_BLOCK = BLOCKS.register("rainbow_cake_block", () -> new CommonCakeBlock(Block.Properties.copy(Blocks.CAKE), ItemRegistry.RAINBOW_CAKE_SLICE));
 
     public static final RegistryObject<Block> BROCCOLI_CRATE_BLOCK = BLOCKS.register("broccoli_crate", () -> new CommonBlocks(Block.Properties.copy(Blocks.OAK_WOOD)));
+    public static final RegistryObject<Block> PEA_CRATE_BLOCK = BLOCKS.register("pea_crate", () -> new SlabBlock(Block.Properties.copy(Blocks.OAK_WOOD)));
 
     public static final RegistryObject<Block> SALT_FISH_BLOCK = BLOCKS.register("salt_fish_block", () -> new SaltFishBlock(Block.Properties.copy(Blocks.NETHER_WART_BLOCK).noOcclusion()));
 
