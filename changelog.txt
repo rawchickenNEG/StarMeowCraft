@@ -2,6 +2,7 @@ SMC 1.20.1 Changelog
 
 -1.2.2
     Add Cauliflower.
+    Add Pea Crate block.
     Add tag for Zincite items and several food items.
     Change Chop Protection from hurt event to damage event.
     Change Frostium Ingot and Raw Frostium texture.
