@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:redstone"
+    },
+    "2": {
+      "item": "minecraft:obsidian"
+    },
+    "3": {
+      "item": "minecraft:ender_chest"
+    },
+    "4": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "111",
+    "232",
+    "444"
+  ],
+  "result": {
+    "item": "smc:poke_ball"
+  },
+  "show_notification": true
+}

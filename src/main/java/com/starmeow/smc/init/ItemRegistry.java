@@ -133,6 +133,42 @@ public class ItemRegistry {
     public static final RegistryObject<Item> CLOUD_BRICKS_SLAB = ITEMS.register("cloud_bricks_slab", () -> new ItemNameBlockItem(BlockRegistry.CLOUD_BRICKS_SLAB.get(), defaultBuilder()));
     public static final RegistryObject<Item> CLOUD_BRICKS_WALL = ITEMS.register("cloud_bricks_wall", () -> new ItemNameBlockItem(BlockRegistry.CLOUD_BRICKS_WALL.get(), defaultBuilder()));
     public static final RegistryObject<Item> EASTER_BUNNY_EGG = ITEMS.register("easter_bunny_egg", () -> new TippedBlockItems(BlockRegistry.EASTER_BUNNY_EGG.get(), defaultBuilder().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> BROCCOLI_PLANKS = ITEMS.register("broccoli_planks", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_PLANKS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_STEM = ITEMS.register("broccoli_stem", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_STEM.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_BURL = ITEMS.register("broccoli_burl", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_BURL.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_STAIRS = ITEMS.register("broccoli_stairs", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_STAIRS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_SLAB = ITEMS.register("broccoli_slab", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_SLAB.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_SIGN = ITEMS.register("broccoli_sign", () -> new SignItem(defaultBuilder().stacksTo(16), BlockRegistry.BROCCOLI_SIGN.get(), BlockRegistry.BROCCOLI_WALL_SIGN.get()));
+    public static final RegistryObject<Item> BROCCOLI_HANGING_SIGN = ITEMS.register("broccoli_hanging_sign", () -> new HangingSignItem(BlockRegistry.BROCCOLI_HANGING_SIGN.get(), BlockRegistry.BROCCOLI_WALL_HANGING_SIGN.get(), defaultBuilder().stacksTo(16)));
+    public static final RegistryObject<Item> BROCCOLI_DOOR = ITEMS.register("broccoli_door", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_DOOR.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_TRAPDOOR = ITEMS.register("broccoli_trapdoor", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_TRAPDOOR.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_PRESSURE_PLATE = ITEMS.register("broccoli_pressure_plate", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_PRESSURE_PLATE.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_FENCE = ITEMS.register("broccoli_fence", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_FENCE.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_FENCE_GATE = ITEMS.register("broccoli_fence_gate", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_FENCE_GATE.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_BUTTON = ITEMS.register("broccoli_button", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_BUTTON.get(), defaultBuilder()));
+    public static final RegistryObject<Item> RAW_FROSTIUM_BLOCK = ITEMS.register("raw_frostium_block", () -> new ItemNameBlockItem(BlockRegistry.RAW_FROSTIUM_BLOCK.get(), defaultBuilder()));
+    public static final RegistryObject<Item> RAW_ZINC_BLOCK = ITEMS.register("raw_zinc_block", () -> new ItemNameBlockItem(BlockRegistry.RAW_ZINC_BLOCK.get(), defaultBuilder()));
+    public static final RegistryObject<Item> RAW_PERKIN_BLOCK = ITEMS.register("raw_perkin_block", () -> new ItemNameBlockItem(BlockRegistry.RAW_PERKIN_BLOCK.get(), defaultBuilder()));
+    public static final RegistryObject<Item> BROCCOLI_FLORETS = ITEMS.register("broccoli_florets", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_FLORETS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> FROSTIUM_BRICKS = ITEMS.register("frostium_bricks", () -> new ItemNameBlockItem(BlockRegistry.FROSTIUM_BRICKS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> FROSTIUM_BRICKS_STAIRS = ITEMS.register("frostium_bricks_stairs", () -> new ItemNameBlockItem(BlockRegistry.FROSTIUM_BRICKS_STAIRS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> FROSTIUM_BRICKS_SLAB = ITEMS.register("frostium_bricks_slab", () -> new ItemNameBlockItem(BlockRegistry.FROSTIUM_BRICKS_SLAB.get(), defaultBuilder()));
+    public static final RegistryObject<Item> ZINC_BRICKS = ITEMS.register("zinc_bricks", () -> new ItemNameBlockItem(BlockRegistry.ZINC_BRICKS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> ZINC_BRICKS_STAIRS = ITEMS.register("zinc_bricks_stairs", () -> new ItemNameBlockItem(BlockRegistry.ZINC_BRICKS_STAIRS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> ZINC_BRICKS_SLAB = ITEMS.register("zinc_bricks_slab", () -> new ItemNameBlockItem(BlockRegistry.ZINC_BRICKS_SLAB.get(), defaultBuilder()));
+    public static final RegistryObject<Item> PERKIN_BRICKS = ITEMS.register("perkin_bricks", () -> new ItemNameBlockItem(BlockRegistry.PERKIN_BRICKS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> PERKIN_BRICKS_STAIRS = ITEMS.register("perkin_bricks_stairs", () -> new ItemNameBlockItem(BlockRegistry.PERKIN_BRICKS_STAIRS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> PERKIN_BRICKS_SLAB = ITEMS.register("perkin_bricks_slab", () -> new ItemNameBlockItem(BlockRegistry.PERKIN_BRICKS_SLAB.get(), defaultBuilder()));
+    public static final RegistryObject<Item> PERKIN_BARS = ITEMS.register("perkin_bars", () -> new ItemNameBlockItem(BlockRegistry.PERKIN_BARS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> PERKIN_CHAIN = ITEMS.register("perkin_chain", () -> new ItemNameBlockItem(BlockRegistry.PERKIN_CHAIN.get(), defaultBuilder()));
+    public static final RegistryObject<Item> FROSTIUM_BARS = ITEMS.register("frostium_bars", () -> new ItemNameBlockItem(BlockRegistry.FROSTIUM_BARS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> FROSTIUM_CHAIN = ITEMS.register("frostium_chain", () -> new ItemNameBlockItem(BlockRegistry.FROSTIUM_CHAIN.get(), defaultBuilder()));
+    public static final RegistryObject<Item> ZINC_BARS = ITEMS.register("zinc_bars", () -> new ItemNameBlockItem(BlockRegistry.ZINC_BARS.get(), defaultBuilder()));
+    public static final RegistryObject<Item> ZINC_CHAIN = ITEMS.register("zinc_chain", () -> new ItemNameBlockItem(BlockRegistry.ZINC_CHAIN.get(), defaultBuilder()));
+    public static final RegistryObject<Item> CLOUD_TRAPDOOR = ITEMS.register("cloud_trapdoor", () -> new ItemNameBlockItem(BlockRegistry.CLOUD_TRAPDOOR.get(), defaultBuilder()));
+    public static final RegistryObject<Item> PERKIN_LANTERN = ITEMS.register("perkin_lantern", () -> new ItemNameBlockItem(BlockRegistry.PERKIN_LANTERN.get(), defaultBuilder()));
+    public static final RegistryObject<Item> FROSTIUM_LANTERN = ITEMS.register("frostium_lantern", () -> new ItemNameBlockItem(BlockRegistry.FROSTIUM_LANTERN.get(), defaultBuilder()));
+    public static final RegistryObject<Item> ZINC_LANTERN = ITEMS.register("zinc_lantern", () -> new ItemNameBlockItem(BlockRegistry.ZINC_LANTERN.get(), defaultBuilder()));
 
     public static final RegistryObject<Item> FROSTIUM_BLOCK = ITEMS.register("frostium_block", () -> new ItemNameBlockItem(BlockRegistry.FROSTIUM_BLOCK.get(), defaultBuilder()));
     public static final RegistryObject<Item> FROSTIUM_ORE = ITEMS.register("frostium_ore", () -> new TippedBlockItems(BlockRegistry.FROSTIUM_ORE.get(), defaultBuilder()));
@@ -230,6 +266,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item> FRIDGE = ITEMS.register("fridge", () -> new ItemNameBlockItem(BlockRegistry.FRIDGE.get(), defaultBuilder()));
     public static final RegistryObject<Item> BROCCOLI_NUKE = ITEMS.register("broccoli_nuke", () -> new ItemNameBlockItem(BlockRegistry.BROCCOLI_NUKE.get(), defaultBuilder()));
     public static final RegistryObject<Item> POTATO_SERVER = ITEMS.register("potato_server", () -> new TippedBlockItems(BlockRegistry.POTATO_SERVER.get(), defaultBuilder()));
+    public static final RegistryObject<Item> ROAD_SIGN_BLOCK = ITEMS.register("road_sign_block", () -> new ItemNameBlockItem(BlockRegistry.ROAD_SIGN.get(), defaultBuilder().rarity(Rarity.EPIC)));
 
     public static final RegistryObject<Item> GRIMOIRE = ITEMS.register("perkin_wand", () -> new Grimoire(defaultBuilder().durability(350)));
 
@@ -463,6 +500,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item> SUPER_BONEMEAL = ITEMS.register("jinkera", () -> new SuperBonemeal(defaultBuilder()));
     public static final RegistryObject<Item> HANGER = ITEMS.register("hanger", () -> new Hanger(Tiers.IRON, 3, -2.4F,defaultBuilder().stacksTo(1).durability(200)));
     public static final RegistryObject<Item> GOLDEN_HANGER = ITEMS.register("golden_hanger", () -> new GoldenHanger(Tiers.GOLD, 3, -2.4F,defaultBuilder().stacksTo(1).durability(200).rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> DOPPELGANGER = ITEMS.register("doppelganger", () -> new DoppelgangerItem(defaultBuilder().stacksTo(1).rarity(Rarity.RARE).fireResistant()));
 
     public static final RegistryObject<Item> GOOGOO_STEW = ITEMS.register("googoo_stew", () -> new TippedItems(defaultBuilder().food((new FoodProperties.Builder()).nutrition(8).saturationMod(1.0f)
             .effect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 1800, 1), 1.0F)
@@ -480,6 +518,7 @@ public class ItemRegistry {
             .effect(new MobEffectInstance(PotionEffectRegistry.RED_LIGHT_STOP.get(), 600, 0), 1.0F)
             .alwaysEat().build())));
     public static final RegistryObject<Item> BLOCKBENCH = ITEMS.register("blockbench", () -> new TippedItems(defaultBuilder().food((new FoodProperties.Builder()).nutrition(2).saturationMod(0.3f).build())));
+    public static final RegistryObject<Item> POKE_BALL = ITEMS.register("poke_ball", () -> new PokeBallItem(defaultBuilder().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     public static final RegistryObject<Item> GOLDEN_BOAT = ITEMS.register("golden_boat", () -> new BoatItem(false, Boat.Type.byName("golden"), (new Item.Properties()).stacksTo(1)));
     public static final RegistryObject<Item> GOLDEN_CHEST_BOAT = ITEMS.register("golden_chest_boat", () -> new BoatItem(true, Boat.Type.byName("golden"), (new Item.Properties()).stacksTo(1).fireResistant()));

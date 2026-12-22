@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "smc:block/raw_perkin_block"
+    }
+  }
+}

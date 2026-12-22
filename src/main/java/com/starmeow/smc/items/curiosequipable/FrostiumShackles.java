@@ -2,6 +2,7 @@ package com.starmeow.smc.items.curiosequipable;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
+import com.starmeow.smc.config.Config;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -38,16 +39,11 @@ public class FrostiumShackles extends Item implements BaseCurioItem {
     @Override
     public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext slotContext, UUID uuid, ItemStack stack) {
         Multimap<Attribute, AttributeModifier> attributeMap = ArrayListMultimap.create();
-        LivingEntity entity = slotContext.entity();
         CompoundTag tag = stack.getOrCreateTag();
-        int f = tag.getInt("SMCShacklesStored");
-        if(entity != null){
-            double step = entity.getAttributeValue(ForgeMod.STEP_HEIGHT_ADDITION.get());
-            attributeMap.put(ForgeMod.STEP_HEIGHT_ADDITION.get(), new AttributeModifier(UUID.fromString("f544e399-eeee-4d1f-9b2a-88592d313f83"), "remove_all_step", 0.6 - step, AttributeModifier.Operation.ADDITION));
-        }
-        attributeMap.put(Attributes.MOVEMENT_SPEED, new AttributeModifier(UUID.fromString("206f230d-e334-43dc-bb89-120b403854a4"), "lose_speed", -0.1 * f, AttributeModifier.Operation.MULTIPLY_BASE));
-        attributeMap.put(Attributes.ARMOR, new AttributeModifier(UUID.fromString("1cfe638b-7915-4f71-ae9a-8432b267d813"), "add_armor", 2 * f, AttributeModifier.Operation.ADDITION));
-        attributeMap.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(UUID.fromString("c35ee111-efc8-40f4-a879-bcf0fd5273aa"), "add_resist", 0.02 * f, AttributeModifier.Operation.ADDITION));
+        int f = Math.min(tag.getInt("SMCShacklesStored"), Config.SHACKLE_MAX_ABSORB.get());
+        attributeMap.put(Attributes.MOVEMENT_SPEED, new AttributeModifier(UUID.fromString("206f230d-e334-43dc-bb89-120b403854a4"), "lose_speed", - Config.SHACKLE_SPEED_REDUCE.get() * f, AttributeModifier.Operation.MULTIPLY_TOTAL));
+        attributeMap.put(Attributes.ARMOR, new AttributeModifier(UUID.fromString("1cfe638b-7915-4f71-ae9a-8432b267d813"), "add_armor", Config.SHACKLE_ARMOR_ADD.get() * f, AttributeModifier.Operation.ADDITION));
+        attributeMap.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(UUID.fromString("c35ee111-efc8-40f4-a879-bcf0fd5273aa"), "add_resist", Config.SHACKLE_TOUGHNESS_ADD.get() * f, AttributeModifier.Operation.ADDITION));
         return attributeMap;
     }
 
@@ -56,8 +52,9 @@ public class FrostiumShackles extends Item implements BaseCurioItem {
             ItemStack anvil = p_150734_.getItem();
             CompoundTag tag = itemStack.getOrCreateTag();
             int stored = tag.getInt("SMCShacklesStored");
-            if (anvil.is(Items.ANVIL)) {
-                int insert = Math.min(anvil.getCount(), 64);
+            if (anvil.is(Items.ANVIL) && stored < Config.SHACKLE_MAX_ABSORB.get()) {
+
+                int insert = Math.min(anvil.getCount(), Math.min(64, Config.SHACKLE_MAX_ABSORB.get() - stored));
                 p_150734_.safeTake(insert, 64, p_150736_);
                 p_150736_.level().playSound(p_150736_, p_150736_.getOnPos(), SoundEvents.BUCKET_FILL_LAVA, SoundSource.PLAYERS);
                 tag.putInt("SMCShacklesStored", stored + insert);

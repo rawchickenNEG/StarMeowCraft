@@ -83,7 +83,16 @@
               "condition": "minecraft:random_chance"
             }
           ],
-          "smc": "minecraft:cauliflower"
+          "name": "smc:cauliflower"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "smc:broccoli_plant_block",
+          "properties": {
+            "age": "7"
+          }
         }
       ]
     }

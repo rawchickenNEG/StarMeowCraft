@@ -112,6 +112,11 @@ public class Config
     public static ForgeConfigSpec.IntValue GLASSES_REPUTATION;
     public static final String TODAYS_MENU = "TodaysMenu";
     public static final String WANTED_LIST = "WantedList";
+    public static final String FROSTIUM_SHACKLE = "FrostiumShackle";
+    public static ForgeConfigSpec.IntValue SHACKLE_MAX_ABSORB;
+    public static ForgeConfigSpec.DoubleValue SHACKLE_ARMOR_ADD;
+    public static ForgeConfigSpec.DoubleValue SHACKLE_TOUGHNESS_ADD;
+    public static ForgeConfigSpec.DoubleValue SHACKLE_SPEED_REDUCE;
 
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> LUCKY_CLOVER_BLACKLIST_ITEM_STRINGS;
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> LUCKY_CLOVER_WHITELIST_ITEM_STRINGS;
@@ -400,6 +405,16 @@ public class Config
                         ), Config::validateEntityTypeRule);
         COMMON_BUILDER.pop();
 
+        COMMON_BUILDER.push(FROSTIUM_SHACKLE);
+        SHACKLE_MAX_ABSORB = COMMON_BUILDER.comment("Define the max absorb amount of Frostium Shackle")
+                .defineInRange("ShackleMaxAbsorb", 200, 0, Integer.MAX_VALUE);
+        SHACKLE_ARMOR_ADD = COMMON_BUILDER.comment("Define the armor value provided by each absorbed Anvil")
+                .defineInRange("ShackleArmorAdd", 0.2, 0, Double.MAX_VALUE);
+        SHACKLE_TOUGHNESS_ADD = COMMON_BUILDER.comment("Define the armor toughness value provided by each absorbed Anvil")
+                .defineInRange("ShackleArmorToughnessAdd", 0.01, 0, Double.MAX_VALUE);
+        SHACKLE_SPEED_REDUCE = COMMON_BUILDER.comment("Define the percentage of speed reduction by each absorbed Anvil")
+                .defineInRange("ShackleSpeedReduce", 0.005, 0, Double.MAX_VALUE);
+        COMMON_BUILDER.pop();
 
         COMMON_CONFIG = COMMON_BUILDER.build();
 

@@ -1,6 +1,19 @@
 {
   "values": [
     "smc:broccoli_crate",
-    "smc:pea_crate"
+    "smc:pea_crate",
+    "smc:broccoli_stem",
+    "smc:broccoli_burl",
+    "smc:broccoli_planks",
+    "smc:broccoli_stairs",
+    "smc:broccoli_slab",
+    "smc:broccoli_fence",
+    "smc:broccoli_fence_gate",
+    "smc:broccoli_button",
+    "smc:broccoli_pressure_plate",
+    "smc:broccoli_trapdoor",
+    "smc:broccoli_sign",
+    "smc:broccoli_hanging_sign",
+    "smc:broccoli_door"
   ]
 }

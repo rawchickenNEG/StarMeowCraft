@@ -6,6 +6,7 @@ import com.starmeow.smc.init.ItemRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.item.armortrim.TrimMaterials;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.client.model.generators.ModelFile;
@@ -26,6 +28,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -43,6 +47,7 @@ public class DataGen {
         BlocktagProvider blockTagGenerator =generator.addProvider(event.includeClient(), new BlocktagProvider(output, lookupProvider, helper));
         generator.addProvider(event.includeClient(), new ItemtagProvider(output, lookupProvider, blockTagGenerator.contentsGetter(), helper));
         generator.addProvider(event.includeServer(), new WorldgenProvider(output, lookupProvider));
+        generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(), List.of(new LootTableProvider.SubProviderEntry(BlockLootProvider::new, LootContextParamSets.BLOCK))));
     }
 
     private static LinkedHashMap<ResourceKey<TrimMaterial>, Float> trimMaterials = new LinkedHashMap<>();
@@ -65,231 +70,246 @@ public class DataGen {
         }
         @Override
         protected void registerModels() {
-            ArrayList<Object> list = new ArrayList<>();
-            list.add(String.valueOf(ItemRegistry.BROCCOLI.get()));
-            list.add(String.valueOf(ItemRegistry.CHOCOLATE.get()));
-            list.add(String.valueOf(ItemRegistry.GOLDEN_BROCCOLI.get()));
-            list.add(String.valueOf(ItemRegistry.FROSTIUM_INGOT.get()));
-            list.add(String.valueOf(ItemRegistry.FROSTIUM_BOOTS.get()));
-            list.add(String.valueOf(ItemRegistry.FROSTIUM_HELMET.get()));
-            list.add(String.valueOf(ItemRegistry.STAR_DUST.get()));
-            list.add(String.valueOf(ItemRegistry.BROCCOLI_BOOTS.get()));
-            list.add(String.valueOf(ItemRegistry.ICE_TEA.get()));
-            list.add(String.valueOf(ItemRegistry.MUSIC_DISC_LAODA.get()));
-            list.add(String.valueOf(ItemRegistry.FROSTIUM_NUGGET.get()));
-            list.add(String.valueOf(ItemRegistry.PERKIN_INGOT.get()));
-            list.add(String.valueOf(ItemRegistry.PERKIN_NUGGET.get()));
-            list.add(String.valueOf(ItemRegistry.PEA.get()));
-            list.add(String.valueOf(ItemRegistry.PEA_POD.get()));
-            list.add(String.valueOf(ItemRegistry.RAW_PERKIN.get()));
-            list.add(String.valueOf(ItemRegistry.RAW_FROSTIUM.get()));
-            list.add(String.valueOf(ItemRegistry.PEA_SOUP.get()));
-            list.add(String.valueOf(ItemRegistry.BRAISED_BEEF_WITH_PEAS.get()));
-            list.add(String.valueOf(ItemRegistry.STEAMED_PEA_FLOUR_CAKE.get()));
-            list.add(String.valueOf(ItemRegistry.BOILED_BROCCOLI.get()));
-            list.add(String.valueOf(ItemRegistry.LIGHT_MEAL.get()));
-            list.add(String.valueOf(ItemRegistry.CREAM_BROCCOLI.get()));
-            list.add(String.valueOf(ItemRegistry.CHICKEN_CHOP.get()));
-            list.add(String.valueOf(ItemRegistry.BROCCOLI_SEED.get()));
-            list.add(String.valueOf(ItemRegistry.SNIFFER_BEAK.get()));
-            list.add(String.valueOf(ItemRegistry.SALT_FISH.get()));
-            list.add(String.valueOf(ItemRegistry.SALT_FISH_NUGGET.get()));
-            list.add(String.valueOf(ItemRegistry.FIRE_EXTINGUISHER.get()));
-            list.add(String.valueOf(ItemRegistry.VACUUM_SNIFFER.get()));
-            list.add(String.valueOf(ItemRegistry.GRASS_BLOCK_PIE.get()));
-            list.add(String.valueOf(ItemRegistry.COOKED_DIRT.get()));
-            list.add(String.valueOf(ItemRegistry.ASTERA_APPLE.get()));
-            list.add(String.valueOf(ItemRegistry.ASTERA_JERKY.get()));
-            list.add(String.valueOf(ItemRegistry.ASTERA_PUDDING.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_BERRIES.get()));
-            list.add(String.valueOf(ItemRegistry.LUCKY_CLOVER.get()));
-            list.add(String.valueOf(ItemRegistry.CREATIVE_CLOVER.get()));
-            list.add(String.valueOf(ItemRegistry.ORE_DETECTOR.get()));
-            list.add(String.valueOf(ItemRegistry.JERKY.get()));
-            list.add(String.valueOf(ItemRegistry.SPICY_STRIPS.get()));
-            list.add(String.valueOf(ItemRegistry.SPICY_BAR.get()));
-            list.add(String.valueOf(ItemRegistry.PERFROSTITE_INGOT.get()));
-            list.add(String.valueOf(ItemRegistry.PERFROSTITE_UPGRADE_SCROLL.get()));
-            list.add(String.valueOf(ItemRegistry.SPORE_BUD.get()));
-            list.add(String.valueOf(ItemRegistry.LUCKY_NUGGET.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_ARROW.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_EYE.get()));
-            list.add(String.valueOf(ItemRegistry.PERKIN_STAR.get()));
-            list.add(String.valueOf(ItemRegistry.MINI_BEDROCK.get()));
-            list.add(String.valueOf(ItemRegistry.BOT.get()));
-            list.add(String.valueOf(ItemRegistry.REDSTONE_ICE_CREAM.get()));
-            list.add(String.valueOf(ItemRegistry.DELUXE_CAKE.get()));
-            list.add(String.valueOf(ItemRegistry.RAINBOW_CHIP.get()));
-            list.add(String.valueOf(ItemRegistry.RAINBOW_COOKIE.get()));
-            list.add(String.valueOf(ItemRegistry.HIGH_CALCIUM_MILK.get()));
-            list.add(String.valueOf(ItemRegistry.GOOGOO_STEW.get()));
-            list.add(String.valueOf(ItemRegistry.GUAGUA_JELLY.get()));
-            list.add(String.valueOf(ItemRegistry.MUSIC_DISC_NYAN_CAT.get()));
-            list.add(String.valueOf(ItemRegistry.CHOCOLATE_HELMET.get()));
-            list.add(String.valueOf(ItemRegistry.CHOCOLATE_CHESTPLATE.get()));
-            list.add(String.valueOf(ItemRegistry.CHOCOLATE_LEGGINGS.get()));
-            list.add(String.valueOf(ItemRegistry.CHOCOLATE_BOOTS.get()));
-            list.add(String.valueOf(ItemRegistry.DELUXE_CAKE_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_PIE_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.STAR_CANDY.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_CANDY.get()));
-            list.add(String.valueOf(ItemRegistry.BROCCOLI_CANDY.get()));
-            list.add(String.valueOf(ItemRegistry.ZONGZI.get()));
-            list.add(String.valueOf(ItemRegistry.BOWL_OF_HOT_WATER.get()));
-            list.add(String.valueOf(ItemRegistry.BOWL_OF_WATER.get()));
-            list.add(String.valueOf(ItemRegistry.GOLDEN_BOAT.get()));
-            list.add(String.valueOf(ItemRegistry.GOLDEN_TRANSPARENT_BOAT.get()));
-            list.add(String.valueOf(ItemRegistry.GOLDEN_CHEST_BOAT.get()));
-            list.add(String.valueOf(ItemRegistry.END_BOAT.get()));
-            list.add(String.valueOf(ItemRegistry.END_CHEST_BOAT.get()));
-            list.add(String.valueOf(ItemRegistry.COFFEE.get()));
-            list.add(String.valueOf(ItemRegistry.TEMPLATE_SHROUD.get()));
-            list.add(String.valueOf(ItemRegistry.IRON_ARMOR_TRIM_SMITHING_TEMPLATE.get()));
-            list.add(String.valueOf(ItemRegistry.NETHERITE_ARMOR_TRIM_SMITHING_TEMPLATE.get()));
-            list.add(String.valueOf(ItemRegistry.CHAINMAIL_ARMOR_TRIM_SMITHING_TEMPLATE.get()));
-            list.add(String.valueOf(ItemRegistry.DIVINE_WING.get()));
-            list.add(String.valueOf(ItemRegistry.BAD_APPLE.get()));
-            list.add(String.valueOf(ItemRegistry.MUSIC_DISC_BAD_APPLE.get()));
-            list.add(String.valueOf(ItemRegistry.SPICY_FIRED_RICE.get()));
-            list.add(String.valueOf(ItemRegistry.SWEET_FRESH_SALAD.get()));
-            list.add(String.valueOf(ItemRegistry.TREASURE_DETECTOR.get()));
-            list.add(String.valueOf(ItemRegistry.MUSIC_DISC_GOD_PICKAXE.get()));
-            list.add(String.valueOf(ItemRegistry.ASTERA_CAKE.get()));
-            list.add(String.valueOf(ItemRegistry.ASTERA_CAKE_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.BROCCOLI_CAKE.get()));
-            list.add(String.valueOf(ItemRegistry.BROCCOLI_CAKE_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_CAKE.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_CAKE_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.RAINBOW_CAKE.get()));
-            list.add(String.valueOf(ItemRegistry.RAINBOW_CAKE_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.ASTERA_ICE_CREAM.get()));
-            list.add(String.valueOf(ItemRegistry.BROCCOLI_ICE_CREAM.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_ICE_CREAM.get()));
-            list.add(String.valueOf(ItemRegistry.RAINBOW_ICE_CREAM.get()));
-            list.add(String.valueOf(ItemRegistry.SMC_ICE_CREAM.get()));
-            list.add(String.valueOf(ItemRegistry.ASTERA_MILKSHAKE.get()));
-            list.add(String.valueOf(ItemRegistry.BROCCOLI_MILKSHAKE.get()));
-            list.add(String.valueOf(ItemRegistry.FROST_MILKSHAKE.get()));
-            list.add(String.valueOf(ItemRegistry.RAINBOW_MILKSHAKE.get()));
-            list.add(String.valueOf(ItemRegistry.ONEO.get()));
-            list.add(String.valueOf(ItemRegistry.TNET.get()));
-            list.add(String.valueOf(ItemRegistry.OREEPER.get()));
-            list.add(String.valueOf(ItemRegistry.BROCCOLI_BOMB.get()));
-            list.add(String.valueOf(ItemRegistry.ICON_FOOD.get()));
-            list.add(String.valueOf(ItemRegistry.ICON_BLOCK.get()));
-            list.add(String.valueOf(ItemRegistry.ICON_COMPAT.get()));
-            list.add(String.valueOf(ItemRegistry.ICON_GEAR.get()));
-            list.add(String.valueOf(ItemRegistry.SALT_FISH_ROLL.get()));
-            list.add(String.valueOf(ItemRegistry.SALT_FISH_PIE_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.COOKED_SALT_FISH.get()));
-            list.add(String.valueOf(ItemRegistry.RAW_SALT_FISH_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.COOKED_SALT_FISH_SLICE.get()));
-            list.add(String.valueOf(ItemRegistry.SALT_FISH_STEW.get()));
-            list.add(String.valueOf(ItemRegistry.FISH_COOKIE.get()));
-            list.add(String.valueOf(ItemRegistry.EASTER_BUNNY_EGG.get()));
-            list.add(String.valueOf(ItemRegistry.CHICKEN_HARVESTER_EGG.get()));
-            list.add(String.valueOf(ItemRegistry.FRIED_EASTER_BUNNY_EGG.get()));
-            list.add(String.valueOf(ItemRegistry.FRIED_CHICKEN_HARVESTER_EGG.get()));
-            list.add(String.valueOf(ItemRegistry.EASTER_BUNNY_EGG_SANDWICH.get()));
-            list.add(String.valueOf(ItemRegistry.CHICKEN_HARVESTER_EGG_SANDWICH.get()));
-            list.add(String.valueOf(ItemRegistry.SALT_FISH_BUCKET.get()));
-            list.add(String.valueOf(ItemRegistry.CHICKEN_HARVESTER_SPAWN_EGG.get()));
-            list.add(String.valueOf(ItemRegistry.CLOUDIAN_SPAWN_EGG.get()));
-            list.add(String.valueOf(ItemRegistry.EASTER_BUNNY_SPAWN_EGG.get()));
-            list.add(String.valueOf(ItemRegistry.SALT_FISH_SPAWN_EGG.get()));
-            list.add(String.valueOf(ItemRegistry.GIANT_CARROT.get()));
-            list.add(String.valueOf(ItemRegistry.DIVINE_HALO.get()));
-            list.add(String.valueOf(ItemRegistry.DIVINE_SHARD.get()));
-            list.add(String.valueOf(ItemRegistry.CHICKEN_TAIL_FEATHER.get()));
-            list.add(String.valueOf(ItemRegistry.DANDELION_SALAD.get()));
-            list.add(String.valueOf(ItemRegistry.SNOW_GOLEM_ICE_CREAM.get()));
-            list.add(String.valueOf(ItemRegistry.RAW_ZINC.get()));
-            list.add(String.valueOf(ItemRegistry.ZINC_INGOT.get()));
-            list.add(String.valueOf(ItemRegistry.ZINC_NUGGET.get()));
-            list.add(String.valueOf(ItemRegistry.FOX_BOOTS.get()));
-            list.add(String.valueOf(ItemRegistry.FOX_HELMET.get()));
-            list.add(String.valueOf(ItemRegistry.FOX_LEGGINGS.get()));
-            list.add(String.valueOf(ItemRegistry.FOX_CHESTPLATE.get()));
-            list.add(String.valueOf(ItemRegistry.SNOW_FOX_BOOTS.get()));
-            list.add(String.valueOf(ItemRegistry.SNOW_FOX_HELMET.get()));
-            list.add(String.valueOf(ItemRegistry.SNOW_FOX_LEGGINGS.get()));
-            list.add(String.valueOf(ItemRegistry.SNOW_FOX_CHESTPLATE.get()));
-            list.add(String.valueOf(ItemRegistry.CHOP_ARMOR_TRIM_SMITHING_TEMPLATE.get()));
-            list.add(String.valueOf(ItemRegistry.BATTERY.get()));
-            list.add(String.valueOf(ItemRegistry.SUPER_BONEMEAL.get()));
-            list.add(String.valueOf(ItemRegistry.FROSTIUM_SHACKLES.get()));
-            list.add(String.valueOf(ItemRegistry.FOX_TAIL.get()));
-            list.add(String.valueOf(ItemRegistry.BLOOM_CAKE.get()));
-            list.add(String.valueOf(ItemRegistry.FOX_FUR.get()));
-            list.add(String.valueOf(ItemRegistry.SNOW_FOX_FUR.get()));
-            list.add(String.valueOf(ItemRegistry.PURE_FOX_FUR.get()));
-            list.add(String.valueOf(ItemRegistry.INFINITE_FUEL.get()));
-            list.add(String.valueOf(ItemRegistry.RED_FRAME_GLASSES.get()));
-            list.add(String.valueOf(ItemRegistry.PUMPKIN_PILE.get()));
-            list.add(String.valueOf(ItemRegistry.MELON_HALF.get()));
-            list.add(String.valueOf(ItemRegistry.BOWL_OF_GQKJ_CHAR_SIU_PORK_KNUCKLE_RICE.get()));
-            list.add(String.valueOf(ItemRegistry.GQKJ_CHAR_SIU_PORK_KNUCKLE_RICE.get()));
-            list.add(String.valueOf(ItemRegistry.CREATIVE_HALO.get()));
-            list.add(String.valueOf(ItemRegistry.LOTUS_POND.get()));
-            list.add(String.valueOf(ItemRegistry.WILD_DOG_MILK.get()));
-            list.add(String.valueOf(ItemRegistry.WANGQING_BEEF_NOODLES.get()));
-            list.add(String.valueOf(ItemRegistry.TODAYS_MENU.get()));
-            list.add(String.valueOf(ItemRegistry.REWARD_BAG.get()));
-            list.add(String.valueOf(ItemRegistry.WANTED_LIST.get()));
-            list.add(String.valueOf(ItemRegistry.BOILED_TRAFFIC_LIGHT.get()));
-            list.add(String.valueOf(ItemRegistry.BLOCKBENCH.get()));
-            list.add(String.valueOf(ItemRegistry.FRIENDS_DRINK.get()));
-            list.add(String.valueOf(ItemRegistry.BURGER.get()));
-            list.add(String.valueOf(ItemRegistry.CATBURGER.get()));
-            list.add(String.valueOf(ItemRegistry.MOONCAKE.get()));
-            list.add(String.valueOf(ItemRegistry.NOEL_COOKIE.get()));
-            list.add(String.valueOf(ItemRegistry.MUSIC_DISC_FRIENDS_DRINK.get()));
-            list.add(String.valueOf(ItemRegistry.AUTOMATIC_DEVICE.get()));
-            list.add(String.valueOf(ItemRegistry.CAULIFLOWER.get()));
+            List<Item> list = List.of(
+                    ItemRegistry.BROCCOLI.get(),
+                    ItemRegistry.CHOCOLATE.get(),
+                    ItemRegistry.GOLDEN_BROCCOLI.get(),
+                    ItemRegistry.FROSTIUM_INGOT.get(),
+                    ItemRegistry.FROSTIUM_BOOTS.get(),
+                    ItemRegistry.FROSTIUM_HELMET.get(),
+                    ItemRegistry.STAR_DUST.get(),
+                    ItemRegistry.BROCCOLI_BOOTS.get(),
+                    ItemRegistry.ICE_TEA.get(),
+                    ItemRegistry.MUSIC_DISC_LAODA.get(),
+                    ItemRegistry.FROSTIUM_NUGGET.get(),
+                    ItemRegistry.PERKIN_INGOT.get(),
+                    ItemRegistry.PERKIN_NUGGET.get(),
+                    ItemRegistry.PEA.get(),
+                    ItemRegistry.PEA_POD.get(),
+                    ItemRegistry.RAW_PERKIN.get(),
+                    ItemRegistry.RAW_FROSTIUM.get(),
+                    ItemRegistry.PEA_SOUP.get(),
+                    ItemRegistry.BRAISED_BEEF_WITH_PEAS.get(),
+                    ItemRegistry.STEAMED_PEA_FLOUR_CAKE.get(),
+                    ItemRegistry.BOILED_BROCCOLI.get(),
+                    ItemRegistry.LIGHT_MEAL.get(),
+                    ItemRegistry.CREAM_BROCCOLI.get(),
+                    ItemRegistry.CHICKEN_CHOP.get(),
+                    ItemRegistry.BROCCOLI_SEED.get(),
+                    ItemRegistry.SNIFFER_BEAK.get(),
+                    ItemRegistry.SALT_FISH.get(),
+                    ItemRegistry.SALT_FISH_NUGGET.get(),
+                    ItemRegistry.FIRE_EXTINGUISHER.get(),
+                    ItemRegistry.VACUUM_SNIFFER.get(),
+                    ItemRegistry.GRASS_BLOCK_PIE.get(),
+                    ItemRegistry.COOKED_DIRT.get(),
+                    ItemRegistry.ASTERA_APPLE.get(),
+                    ItemRegistry.ASTERA_JERKY.get(),
+                    ItemRegistry.ASTERA_PUDDING.get(),
+                    ItemRegistry.FROST_BERRIES.get(),
+                    ItemRegistry.LUCKY_CLOVER.get(),
+                    ItemRegistry.CREATIVE_CLOVER.get(),
+                    ItemRegistry.ORE_DETECTOR.get(),
+                    ItemRegistry.JERKY.get(),
+                    ItemRegistry.SPICY_STRIPS.get(),
+                    ItemRegistry.SPICY_BAR.get(),
+                    ItemRegistry.PERFROSTITE_INGOT.get(),
+                    ItemRegistry.PERFROSTITE_UPGRADE_SCROLL.get(),
+                    ItemRegistry.SPORE_BUD.get(),
+                    ItemRegistry.LUCKY_NUGGET.get(),
+                    ItemRegistry.FROST_ARROW.get(),
+                    ItemRegistry.FROST_EYE.get(),
+                    ItemRegistry.PERKIN_STAR.get(),
+                    ItemRegistry.MINI_BEDROCK.get(),
+                    ItemRegistry.BOT.get(),
+                    ItemRegistry.REDSTONE_ICE_CREAM.get(),
+                    ItemRegistry.DELUXE_CAKE.get(),
+                    ItemRegistry.RAINBOW_CHIP.get(),
+                    ItemRegistry.RAINBOW_COOKIE.get(),
+                    ItemRegistry.HIGH_CALCIUM_MILK.get(),
+                    ItemRegistry.GOOGOO_STEW.get(),
+                    ItemRegistry.GUAGUA_JELLY.get(),
+                    ItemRegistry.MUSIC_DISC_NYAN_CAT.get(),
+                    ItemRegistry.CHOCOLATE_HELMET.get(),
+                    ItemRegistry.CHOCOLATE_CHESTPLATE.get(),
+                    ItemRegistry.CHOCOLATE_LEGGINGS.get(),
+                    ItemRegistry.CHOCOLATE_BOOTS.get(),
+                    ItemRegistry.DELUXE_CAKE_SLICE.get(),
+                    ItemRegistry.FROST_PIE_SLICE.get(),
+                    ItemRegistry.STAR_CANDY.get(),
+                    ItemRegistry.FROST_CANDY.get(),
+                    ItemRegistry.BROCCOLI_CANDY.get(),
+                    ItemRegistry.ZONGZI.get(),
+                    ItemRegistry.BOWL_OF_HOT_WATER.get(),
+                    ItemRegistry.BOWL_OF_WATER.get(),
+                    ItemRegistry.GOLDEN_BOAT.get(),
+                    ItemRegistry.GOLDEN_TRANSPARENT_BOAT.get(),
+                    ItemRegistry.GOLDEN_CHEST_BOAT.get(),
+                    ItemRegistry.END_BOAT.get(),
+                    ItemRegistry.END_CHEST_BOAT.get(),
+                    ItemRegistry.COFFEE.get(),
+                    ItemRegistry.TEMPLATE_SHROUD.get(),
+                    ItemRegistry.IRON_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                    ItemRegistry.NETHERITE_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                    ItemRegistry.CHAINMAIL_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                    ItemRegistry.DIVINE_WING.get(),
+                    ItemRegistry.BAD_APPLE.get(),
+                    ItemRegistry.MUSIC_DISC_BAD_APPLE.get(),
+                    ItemRegistry.SPICY_FIRED_RICE.get(),
+                    ItemRegistry.SWEET_FRESH_SALAD.get(),
+                    ItemRegistry.TREASURE_DETECTOR.get(),
+                    ItemRegistry.MUSIC_DISC_GOD_PICKAXE.get(),
+                    ItemRegistry.ASTERA_CAKE.get(),
+                    ItemRegistry.ASTERA_CAKE_SLICE.get(),
+                    ItemRegistry.BROCCOLI_CAKE.get(),
+                    ItemRegistry.BROCCOLI_CAKE_SLICE.get(),
+                    ItemRegistry.FROST_CAKE.get(),
+                    ItemRegistry.FROST_CAKE_SLICE.get(),
+                    ItemRegistry.RAINBOW_CAKE.get(),
+                    ItemRegistry.RAINBOW_CAKE_SLICE.get(),
+                    ItemRegistry.ASTERA_ICE_CREAM.get(),
+                    ItemRegistry.BROCCOLI_ICE_CREAM.get(),
+                    ItemRegistry.FROST_ICE_CREAM.get(),
+                    ItemRegistry.RAINBOW_ICE_CREAM.get(),
+                    ItemRegistry.SMC_ICE_CREAM.get(),
+                    ItemRegistry.ASTERA_MILKSHAKE.get(),
+                    ItemRegistry.BROCCOLI_MILKSHAKE.get(),
+                    ItemRegistry.FROST_MILKSHAKE.get(),
+                    ItemRegistry.RAINBOW_MILKSHAKE.get(),
+                    ItemRegistry.ONEO.get(),
+                    ItemRegistry.TNET.get(),
+                    ItemRegistry.OREEPER.get(),
+                    ItemRegistry.BROCCOLI_BOMB.get(),
+                    ItemRegistry.ICON_FOOD.get(),
+                    ItemRegistry.ICON_BLOCK.get(),
+                    ItemRegistry.ICON_COMPAT.get(),
+                    ItemRegistry.ICON_GEAR.get(),
+                    ItemRegistry.SALT_FISH_ROLL.get(),
+                    ItemRegistry.SALT_FISH_PIE_SLICE.get(),
+                    ItemRegistry.COOKED_SALT_FISH.get(),
+                    ItemRegistry.RAW_SALT_FISH_SLICE.get(),
+                    ItemRegistry.COOKED_SALT_FISH_SLICE.get(),
+                    ItemRegistry.SALT_FISH_STEW.get(),
+                    ItemRegistry.FISH_COOKIE.get(),
+                    ItemRegistry.EASTER_BUNNY_EGG.get(),
+                    ItemRegistry.CHICKEN_HARVESTER_EGG.get(),
+                    ItemRegistry.FRIED_EASTER_BUNNY_EGG.get(),
+                    ItemRegistry.FRIED_CHICKEN_HARVESTER_EGG.get(),
+                    ItemRegistry.EASTER_BUNNY_EGG_SANDWICH.get(),
+                    ItemRegistry.CHICKEN_HARVESTER_EGG_SANDWICH.get(),
+                    ItemRegistry.SALT_FISH_BUCKET.get(),
+                    ItemRegistry.CHICKEN_HARVESTER_SPAWN_EGG.get(),
+                    ItemRegistry.CLOUDIAN_SPAWN_EGG.get(),
+                    ItemRegistry.EASTER_BUNNY_SPAWN_EGG.get(),
+                    ItemRegistry.SALT_FISH_SPAWN_EGG.get(),
+                    ItemRegistry.GIANT_CARROT.get(),
+                    ItemRegistry.DIVINE_HALO.get(),
+                    ItemRegistry.DIVINE_SHARD.get(),
+                    ItemRegistry.CHICKEN_TAIL_FEATHER.get(),
+                    ItemRegistry.DANDELION_SALAD.get(),
+                    ItemRegistry.SNOW_GOLEM_ICE_CREAM.get(),
+                    ItemRegistry.RAW_ZINC.get(),
+                    ItemRegistry.ZINC_INGOT.get(),
+                    ItemRegistry.ZINC_NUGGET.get(),
+                    ItemRegistry.FOX_BOOTS.get(),
+                    ItemRegistry.FOX_HELMET.get(),
+                    ItemRegistry.FOX_LEGGINGS.get(),
+                    ItemRegistry.FOX_CHESTPLATE.get(),
+                    ItemRegistry.SNOW_FOX_BOOTS.get(),
+                    ItemRegistry.SNOW_FOX_HELMET.get(),
+                    ItemRegistry.SNOW_FOX_LEGGINGS.get(),
+                    ItemRegistry.SNOW_FOX_CHESTPLATE.get(),
+                    ItemRegistry.CHOP_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                    ItemRegistry.BATTERY.get(),
+                    ItemRegistry.SUPER_BONEMEAL.get(),
+                    ItemRegistry.FROSTIUM_SHACKLES.get(),
+                    ItemRegistry.FOX_TAIL.get(),
+                    ItemRegistry.BLOOM_CAKE.get(),
+                    ItemRegistry.FOX_FUR.get(),
+                    ItemRegistry.SNOW_FOX_FUR.get(),
+                    ItemRegistry.PURE_FOX_FUR.get(),
+                    ItemRegistry.INFINITE_FUEL.get(),
+                    ItemRegistry.RED_FRAME_GLASSES.get(),
+                    ItemRegistry.PUMPKIN_PILE.get(),
+                    ItemRegistry.MELON_HALF.get(),
+                    ItemRegistry.BOWL_OF_GQKJ_CHAR_SIU_PORK_KNUCKLE_RICE.get(),
+                    ItemRegistry.GQKJ_CHAR_SIU_PORK_KNUCKLE_RICE.get(),
+                    ItemRegistry.CREATIVE_HALO.get(),
+                    ItemRegistry.LOTUS_POND.get(),
+                    ItemRegistry.WILD_DOG_MILK.get(),
+                    ItemRegistry.WANGQING_BEEF_NOODLES.get(),
+                    ItemRegistry.TODAYS_MENU.get(),
+                    ItemRegistry.REWARD_BAG.get(),
+                    ItemRegistry.WANTED_LIST.get(),
+                    ItemRegistry.BOILED_TRAFFIC_LIGHT.get(),
+                    ItemRegistry.BLOCKBENCH.get(),
+                    ItemRegistry.FRIENDS_DRINK.get(),
+                    ItemRegistry.BURGER.get(),
+                    ItemRegistry.CATBURGER.get(),
+                    ItemRegistry.MOONCAKE.get(),
+                    ItemRegistry.NOEL_COOKIE.get(),
+                    ItemRegistry.MUSIC_DISC_FRIENDS_DRINK.get(),
+                    ItemRegistry.AUTOMATIC_DEVICE.get(),
+                    ItemRegistry.CAULIFLOWER.get(),
+                    ItemRegistry.BROCCOLI_DOOR.get(),
+                    ItemRegistry.BROCCOLI_SIGN.get(),
+                    ItemRegistry.BROCCOLI_HANGING_SIGN.get(),
+                    ItemRegistry.FROSTIUM_BARS.get(),
+                    ItemRegistry.FROSTIUM_CHAIN.get(),
+                    ItemRegistry.ZINC_CHAIN.get(),
+                    ItemRegistry.ZINC_BARS.get(),
+                    ItemRegistry.PERKIN_CHAIN.get(),
+                    ItemRegistry.PERKIN_BARS.get(),
+                    ItemRegistry.PERKIN_LANTERN.get(),
+                    ItemRegistry.FROSTIUM_LANTERN.get(),
+                    ItemRegistry.ZINC_LANTERN.get(),
+                    ItemRegistry.POKE_BALL.get()
+            );
 
-            for (Object o : list) {
+            for (Item o : list) {
                 this.singleTexture(o.toString(), new ResourceLocation("item/generated"), "layer0", new ResourceLocation(StarMeowCraft.MODID, "item/" + o));
             }
 
-            ArrayList<Object> listtools = new ArrayList<>();
-            listtools.add(String.valueOf(ItemRegistry.FROSTIUM_AXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.FROSTIUM_SWORD.get()));
-            listtools.add(String.valueOf(ItemRegistry.FROSTIUM_PICKAXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.GRIMOIRE.get()));
-            listtools.add(String.valueOf(ItemRegistry.BROCCOLI_HOE.get()));
-            listtools.add(String.valueOf(ItemRegistry.ARCHAEOLOGICAL_SHOVEL.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERFROSTITE_AXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERFROSTITE_SWORD.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERFROSTITE_PICKAXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERFROSTITE_SHOVEL.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERFROSTITE_HOE.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERKIN_AXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERKIN_PICKAXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERKIN_SHOVEL.get()));
-            listtools.add(String.valueOf(ItemRegistry.PERKIN_HOE.get()));
-            listtools.add(String.valueOf(ItemRegistry.MCR_SWORD.get()));
-            listtools.add(String.valueOf(ItemRegistry.CARROT_PICKAXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.GOLDEN_CARROT_PICKAXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.CHOCOLATE_SWORD.get()));
-            listtools.add(String.valueOf(ItemRegistry.END_ROD_CANDY.get()));
-            listtools.add(String.valueOf(ItemRegistry.COMMAND_BLOCK_WAND.get()));
-            listtools.add(String.valueOf(ItemRegistry.GOD_PICKAXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.ZINC_AXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.ZINC_SWORD.get()));
-            listtools.add(String.valueOf(ItemRegistry.ZINC_PICKAXE.get()));
-            listtools.add(String.valueOf(ItemRegistry.ZINC_SHOVEL.get()));
-            listtools.add(String.valueOf(ItemRegistry.ZINC_HOE.get()));
-            listtools.add(String.valueOf(ItemRegistry.CHOCLIZ.get()));
-            listtools.add(String.valueOf(ItemRegistry.CHOCLIZ_BERRY.get()));
-            listtools.add(String.valueOf(ItemRegistry.RAW_TOMAHAWK_STEAK.get()));
-            listtools.add(String.valueOf(ItemRegistry.RAW_MINT_TOMAHAWK_STEAK.get()));
-            listtools.add(String.valueOf(ItemRegistry.TOMAHAWK_STEAK.get()));
-            listtools.add(String.valueOf(ItemRegistry.MINT_TOMAHAWK_STEAK.get()));
-            listtools.add(String.valueOf(ItemRegistry.EMPERORS_NEW_SWORD.get()));
-            listtools.add(String.valueOf(ItemRegistry.GRAND_SWORD.get()));
-            listtools.add(String.valueOf(ItemRegistry.SAVAGE_SWORD.get()));
+            List<Item> listtools = List.of(
+                    ItemRegistry.FROSTIUM_AXE.get(),
+                    ItemRegistry.FROSTIUM_SWORD.get(),
+                    ItemRegistry.FROSTIUM_PICKAXE.get(),
+                    ItemRegistry.GRIMOIRE.get(),
+                    ItemRegistry.BROCCOLI_HOE.get(),
+                    ItemRegistry.ARCHAEOLOGICAL_SHOVEL.get(),
+                    ItemRegistry.PERFROSTITE_AXE.get(),
+                    ItemRegistry.PERFROSTITE_SWORD.get(),
+                    ItemRegistry.PERFROSTITE_PICKAXE.get(),
+                    ItemRegistry.PERFROSTITE_SHOVEL.get(),
+                    ItemRegistry.PERFROSTITE_HOE.get(),
+                    ItemRegistry.PERKIN_AXE.get(),
+                    ItemRegistry.PERKIN_PICKAXE.get(),
+                    ItemRegistry.PERKIN_SHOVEL.get(),
+                    ItemRegistry.PERKIN_HOE.get(),
+                    ItemRegistry.MCR_SWORD.get(),
+                    ItemRegistry.CARROT_PICKAXE.get(),
+                    ItemRegistry.GOLDEN_CARROT_PICKAXE.get(),
+                    ItemRegistry.CHOCOLATE_SWORD.get(),
+                    ItemRegistry.END_ROD_CANDY.get(),
+                    ItemRegistry.COMMAND_BLOCK_WAND.get(),
+                    ItemRegistry.GOD_PICKAXE.get(),
+                    ItemRegistry.ZINC_AXE.get(),
+                    ItemRegistry.ZINC_SWORD.get(),
+                    ItemRegistry.ZINC_PICKAXE.get(),
+                    ItemRegistry.ZINC_SHOVEL.get(),
+                    ItemRegistry.ZINC_HOE.get(),
+                    ItemRegistry.CHOCLIZ.get(),
+                    ItemRegistry.CHOCLIZ_BERRY.get(),
+                    ItemRegistry.RAW_TOMAHAWK_STEAK.get(),
+                    ItemRegistry.RAW_MINT_TOMAHAWK_STEAK.get(),
+                    ItemRegistry.TOMAHAWK_STEAK.get(),
+                    ItemRegistry.MINT_TOMAHAWK_STEAK.get(),
+                    ItemRegistry.EMPERORS_NEW_SWORD.get(),
+                    ItemRegistry.GRAND_SWORD.get(),
+                    ItemRegistry.SAVAGE_SWORD.get()
+            );
 
-            for (Object o : listtools) {
+            for (Item o : listtools) {
                 this.singleTexture(o.toString(), new ResourceLocation("item/handheld"), "layer0", new ResourceLocation(StarMeowCraft.MODID, "item/" + o));
             }
 
@@ -362,19 +382,27 @@ public class DataGen {
         }
         @Override
         protected void registerStatesAndModels() {
-            ArrayList<Block> listblock = new ArrayList<>();
-            listblock.add(BlockRegistry.FROSTIUM_BLOCK.get());
-            listblock.add(BlockRegistry.PERKIN_BLOCK.get());
-            listblock.add(BlockRegistry.CLOUD.get());
-            listblock.add(BlockRegistry.CIRRUS_CLOUD.get());
-            listblock.add(BlockRegistry.THIN_CLOUD.get());
-            listblock.add(BlockRegistry.THIN_CIRRUS_CLOUD.get());
-            listblock.add(BlockRegistry.CLOUD_FLOOR.get());
-            listblock.add(BlockRegistry.CLOUD_BRICKS.get());
-            listblock.add(BlockRegistry.ZINC_BLOCK.get());
-            listblock.add(BlockRegistry.ZINC_ORE.get());
-            listblock.add(BlockRegistry.TUFF_ZINC_ORE.get());
-            listblock.add(BlockRegistry.END_ZINC_ORE.get());
+            List<Block> listblock = List.of(
+                    BlockRegistry.FROSTIUM_BLOCK.get(),
+                    BlockRegistry.PERKIN_BLOCK.get(),
+                    BlockRegistry.CLOUD.get(),
+                    BlockRegistry.CIRRUS_CLOUD.get(),
+                    BlockRegistry.THIN_CLOUD.get(),
+                    BlockRegistry.THIN_CIRRUS_CLOUD.get(),
+                    BlockRegistry.CLOUD_FLOOR.get(),
+                    BlockRegistry.CLOUD_BRICKS.get(),
+                    BlockRegistry.ZINC_BLOCK.get(),
+                    BlockRegistry.ZINC_ORE.get(),
+                    BlockRegistry.TUFF_ZINC_ORE.get(),
+                    BlockRegistry.END_ZINC_ORE.get(),
+                    BlockRegistry.RAW_PERKIN_BLOCK.get(),
+                    BlockRegistry.RAW_ZINC_BLOCK.get(),
+                    BlockRegistry.RAW_FROSTIUM_BLOCK.get(),
+                    BlockRegistry.BROCCOLI_FLORETS.get(),
+                    BlockRegistry.FROSTIUM_BRICKS.get(),
+                    BlockRegistry.ZINC_BRICKS.get(),
+                    BlockRegistry.PERKIN_BRICKS.get()
+            );
             for (Block o : listblock) {
                 this.simpleBlockWithItem(o, this.cubeAll(o));
             }
@@ -390,7 +418,62 @@ public class DataGen {
             this.slabBlock((SlabBlock) BlockRegistry.CLOUD_BRICKS_SLAB.get(), BlockRegistry.CLOUD_BRICKS.get());
             this.wallBlock((WallBlock) BlockRegistry.CLOUD_BRICKS_WALL.get(), BlockRegistry.CLOUD_BRICKS.get());
             this.topSideBottomBlock(BlockRegistry.BROCCOLI_NUKE.get());
+            this.stairBlock((StairBlock) BlockRegistry.ZINC_BRICKS_STAIRS.get(), BlockRegistry.ZINC_BRICKS.get());
+            this.slabBlock((SlabBlock) BlockRegistry.ZINC_BRICKS_SLAB.get(), BlockRegistry.ZINC_BRICKS.get());
+            this.stairBlock((StairBlock) BlockRegistry.FROSTIUM_BRICKS_STAIRS.get(), BlockRegistry.FROSTIUM_BRICKS.get());
+            this.slabBlock((SlabBlock) BlockRegistry.FROSTIUM_BRICKS_SLAB.get(), BlockRegistry.FROSTIUM_BRICKS.get());
+            this.stairBlock((StairBlock) BlockRegistry.PERKIN_BRICKS_STAIRS.get(), BlockRegistry.PERKIN_BRICKS.get());
+            this.slabBlock((SlabBlock) BlockRegistry.PERKIN_BRICKS_SLAB.get(), BlockRegistry.PERKIN_BRICKS.get());
+            this.chainBlock((ChainBlock) BlockRegistry.PERKIN_CHAIN.get());
+            this.chainBlock((ChainBlock) BlockRegistry.FROSTIUM_CHAIN.get());
+            this.chainBlock((ChainBlock) BlockRegistry.ZINC_CHAIN.get());
+            this.ironBarsBlock((IronBarsBlock) BlockRegistry.PERKIN_BARS.get(), false);
+            this.ironBarsBlock((IronBarsBlock) BlockRegistry.FROSTIUM_BARS.get(), false);
+            this.ironBarsBlock((IronBarsBlock) BlockRegistry.ZINC_BARS.get(), true);
+           //西兰花木系列
+            this.logBlock((RotatedPillarBlock) BlockRegistry.BROCCOLI_STEM.get());
+            this.axisBlock((RotatedPillarBlock) BlockRegistry.BROCCOLI_BURL.get(), blockTexture(BlockRegistry.BROCCOLI_STEM.get()), blockTexture(BlockRegistry.BROCCOLI_STEM.get()));
+            this.simpleBlock(BlockRegistry.BROCCOLI_PLANKS.get());
+            ResourceLocation planks = blockTexture(BlockRegistry.BROCCOLI_PLANKS.get());
+            this.fenceBlock((FenceBlock) BlockRegistry.BROCCOLI_FENCE.get(), planks);
+            this.stairsBlock((StairBlock) BlockRegistry.BROCCOLI_STAIRS.get(), planks);
+            this.slabBlock((SlabBlock) BlockRegistry.BROCCOLI_SLAB.get(), planks, planks);
+            this.fenceGateBlock((FenceGateBlock) BlockRegistry.BROCCOLI_FENCE_GATE.get(), planks);
+            this.signBlock(BlockRegistry.BROCCOLI_SIGN.get(), BlockRegistry.BROCCOLI_WALL_SIGN.get(), BlockRegistry.BROCCOLI_PLANKS.get());
+            this.signBlock(BlockRegistry.BROCCOLI_HANGING_SIGN.get(), BlockRegistry.BROCCOLI_WALL_HANGING_SIGN.get(), BlockRegistry.BROCCOLI_PLANKS.get());
 
+            this.buttonBlock((ButtonBlock) BlockRegistry.BROCCOLI_BUTTON.get(), planks);
+            this.pressurePlateBlock((PressurePlateBlock) BlockRegistry.BROCCOLI_PRESSURE_PLATE.get(), planks);
+            this.doorBlockWithRenderType((DoorBlock) BlockRegistry.BROCCOLI_DOOR.get(), modLoc("block/broccoli_door_bottom"), modLoc("block/broccoli_door_top"), "cutout");
+            this.trapdoorBlockWithRenderType((TrapDoorBlock) BlockRegistry.BROCCOLI_TRAPDOOR.get(), modLoc("block/broccoli_trapdoor"), true, "cutout");
+
+            this.trapdoorBlockWithRenderType((TrapDoorBlock) BlockRegistry.CLOUD_TRAPDOOR.get(), modLoc("block/cloud_trapdoor"), true, "cutout");
+            itemModels().withExistingParent(this.blockName(BlockRegistry.CLOUD_TRAPDOOR.get()), modLoc("block/" + this.blockName(BlockRegistry.CLOUD_TRAPDOOR.get()) + "_bottom"));
+
+            List<Block> listBlockItems = List.of(
+                    BlockRegistry.BROCCOLI_STEM.get(),
+                    BlockRegistry.BROCCOLI_BURL.get(),
+                    BlockRegistry.BROCCOLI_PLANKS.get(),
+                    BlockRegistry.BROCCOLI_STAIRS.get(),
+                    BlockRegistry.BROCCOLI_SLAB.get(),
+                    BlockRegistry.BROCCOLI_FENCE.get(),
+                    BlockRegistry.BROCCOLI_FENCE_GATE.get(),
+                    BlockRegistry.BROCCOLI_BUTTON.get(),
+                    BlockRegistry.BROCCOLI_PRESSURE_PLATE.get(),
+                    BlockRegistry.BROCCOLI_TRAPDOOR.get()
+            );
+            for (Block block : listBlockItems) {
+                String blockName = this.blockName(block);
+                if (block instanceof FenceBlock) {
+                    itemModels().fenceInventory(blockName, planks);
+                } else if (block instanceof ButtonBlock) {
+                    itemModels().buttonInventory(blockName, planks);
+                } else if (block instanceof TrapDoorBlock) {
+                    itemModels().withExistingParent(blockName, modLoc("block/" + blockName + "_bottom"));
+                } else {
+                    itemModels().withExistingParent(blockName, modLoc("block/" + blockName));
+                }
+            }
         }
 
         public void crateBlock(Block block, String cropName) {
@@ -425,6 +508,26 @@ public class DataGen {
             this.simpleBlockItem(wall, this.models().wallInventory(this.blockName(wall), this.resourceBlock(blockName)));
         }
 
+        public void chainBlock(ChainBlock chain) {
+            String blockName = this.blockName(chain);
+            ModelFile model = this.models().withExistingParent(blockName, mcLoc("block/chain")).texture("all", this.resourceBlock(blockName)).texture("particle", this.resourceBlock(blockName)).renderType("cutout");
+            this.axisBlock(chain, model, model);
+        }
+
+        public void ironBarsBlock(IronBarsBlock bars, boolean hasSideTexture) {
+            String blockName = this.blockName(bars);
+            String sideName = hasSideTexture ? blockName + "_side" : blockName;
+            this.paneBlockWithRenderType(bars, this.resourceBlock(blockName), this.resourceBlock(sideName), "cutout");
+        }
+
+        public void signBlock(Block sign, Block wallSign, Block originBlock) {
+            String blockName = this.blockName(sign);
+            String originName = this.blockName(originBlock);
+            ModelFile model = this.models().getBuilder(blockName).texture("particle", this.resourceBlock(originName));
+            this.simpleBlock(sign, model);
+            this.simpleBlock(wallSign, model);
+        }
+
         private String blockName(Block block) {
             return ForgeRegistries.BLOCKS.getKey(block).getPath();
         }
@@ -432,7 +535,6 @@ public class DataGen {
         private String itemName(Item item) {
             return ForgeRegistries.ITEMS.getKey(item).getPath();
         }
-
 
         public ResourceLocation resourceBlock(String path) {
             return new ResourceLocation(StarMeowCraft.MODID, "block/" + path);

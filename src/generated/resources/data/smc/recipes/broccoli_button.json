@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "smc:broccoli_planks"
+    }
+  ],
+  "result": {
+    "item": "smc:broccoli_button"
+  }
+}

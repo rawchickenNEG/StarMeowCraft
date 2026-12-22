@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "smc:zinc_nugget"
+    },
+    "2": {
+      "item": "minecraft:torch"
+    }
+  },
+  "pattern": [
+    "111",
+    "121",
+    "111"
+  ],
+  "result": {
+    "item": "smc:zinc_lantern"
+  },
+  "show_notification": true
+}

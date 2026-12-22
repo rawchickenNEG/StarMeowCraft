@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "smc:broccoli_planks"
+    }
+  },
+  "pattern": [
+    "11",
+    "11",
+    "11"
+  ],
+  "result": {
+    "count": 3,
+    "item": "smc:broccoli_door"
+  },
+  "show_notification": true
+}

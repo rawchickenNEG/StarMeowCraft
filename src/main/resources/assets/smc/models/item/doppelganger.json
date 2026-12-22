@@ -1,0 +1,38 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "smc:item/doppelganger"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "armor_value": 1
+      },
+      "model": "smc:item/doppelganger_1"
+    },
+    {
+      "predicate": {
+        "armor_value": 11
+      },
+      "model": "smc:item/doppelganger_2"
+    },
+    {
+      "predicate": {
+        "armor_value": 15
+      },
+      "model": "smc:item/doppelganger_3"
+    },
+    {
+      "predicate": {
+        "armor_value": 24
+      },
+      "model": "smc:item/doppelganger_4"
+    },
+    {
+      "predicate": {
+        "armor_value": 32
+      },
+      "model": "smc:item/doppelganger_5"
+    }
+  ]
+}

@@ -10,6 +10,9 @@
     "smc:zinc_block",
     "smc:zinc_ore",
     "smc:tuff_zinc_ore",
-    "smc:end_zinc_ore"
+    "smc:end_zinc_ore",
+    "smc:raw_perkin_block",
+    "smc:raw_zinc_block",
+    "smc:raw_frostium_block"
   ]
 }

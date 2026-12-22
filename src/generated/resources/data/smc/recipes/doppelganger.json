@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:player_head"
+    },
+    "2": {
+      "item": "minecraft:hay_block"
+    },
+    "3": {
+      "item": "minecraft:armor_stand"
+    }
+  },
+  "pattern": [
+    " 1 ",
+    "232",
+    " 2 "
+  ],
+  "result": {
+    "item": "smc:doppelganger"
+  },
+  "show_notification": true
+}

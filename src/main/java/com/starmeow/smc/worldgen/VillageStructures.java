@@ -36,7 +36,9 @@ public class VillageStructures {
         if (Config.ENABLE_FAULT_HOUSE.get()) {
             addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/snowy/houses"), "smc:village/houses/fault_house", 1);
         }
-
+        addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/plains/decor"), "smc:village/decor/road_sign", 1);
+        addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/taiga/decor"), "smc:village/decor/road_sign", 1);
+        addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/desert/decor"), "smc:village/decor/road_sign", 1);
     }
 
     private static void addBuildingToPool(Registry<StructureTemplatePool> templatePoolRegistry, Registry<StructureProcessorList> processorListRegistry, ResourceLocation poolRL, String nbtPieceRL, int weight) {

@@ -3,12 +3,15 @@ package com.starmeow.smc;
 import com.mojang.logging.LogUtils;
 import com.starmeow.smc.config.Config;
 import com.starmeow.smc.init.*;
+import com.starmeow.smc.mixin.BlockEntityTypeAccessor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -24,6 +27,10 @@ import net.minecraftforge.forgespi.language.IModFileInfo;
 import net.minecraftforge.forgespi.locating.IModFile;
 import org.slf4j.Logger;
 import org.spongepowered.asm.launch.MixinBootstrap;
+
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 @Mod(StarMeowCraft.MODID)
 public class StarMeowCraft
@@ -57,7 +64,25 @@ public class StarMeowCraft
     {
         event.enqueueWork(() -> {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(BlockRegistry.BROCCOLI_PLANT_BLOCK.getId(), BlockRegistry.POTTED_BROCCOLI);
+
+            addValidBlocks(
+                    BlockEntityType.SIGN,
+                    BlockRegistry.BROCCOLI_SIGN.get(),
+                    BlockRegistry.BROCCOLI_WALL_SIGN.get()
+            );
+            addValidBlocks(
+                    BlockEntityType.HANGING_SIGN,
+                    BlockRegistry.BROCCOLI_HANGING_SIGN.get(),
+                    BlockRegistry.BROCCOLI_WALL_HANGING_SIGN.get()
+            );
         });
+    }
+
+    private static void addValidBlocks(BlockEntityType<?> type, Block... blocks) {
+        BlockEntityTypeAccessor accessor = (BlockEntityTypeAccessor) type;
+        Set<Block> validBlocks = new HashSet<>(accessor.smc$getValidBlocks());
+        Collections.addAll(validBlocks, blocks);
+        accessor.smc$setValidBlocks(validBlocks);
     }
 
     @SubscribeEvent

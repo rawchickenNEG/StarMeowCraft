@@ -15,6 +15,7 @@
   ],
   "mixins": [
     "AnvilBlockMixin",
+    "BlockEntityTypeAccessor",
     "EntityMixin",
     "FishingHookMixin",
     "FoxMixin",

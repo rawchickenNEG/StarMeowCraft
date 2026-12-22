@@ -930,6 +930,95 @@ public class RecipeGenerator extends RecipeProvider {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(Items.SNOW_BLOCK), RecipeCategory.DECORATIONS, ItemRegistry.CLOUD.get(), 0.1F, 200)
                 .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
                 .save(consumer, ItemRegistry.CLOUD.get() + "_from_smelting");
+        //金属建材
+        metalBricksRecipes(ItemRegistry.PERKIN_BRICKS.get(), ItemRegistry.PERKIN_BRICKS_STAIRS.get(), ItemRegistry.PERKIN_BRICKS_SLAB.get(), consumer);
+        metalBricksCuttingRecipes(ItemRegistry.PERKIN_BRICKS.get(), ItemRegistry.PERKIN_BRICKS_STAIRS.get(), ItemRegistry.PERKIN_BRICKS_SLAB.get(), "_from_cutting" ,consumer);
+        metalBricksRecipes(ItemRegistry.FROSTIUM_BRICKS.get(), ItemRegistry.FROSTIUM_BRICKS_STAIRS.get(), ItemRegistry.FROSTIUM_BRICKS_SLAB.get(), consumer);
+        metalBricksCuttingRecipes(ItemRegistry.FROSTIUM_BRICKS.get(), ItemRegistry.FROSTIUM_BRICKS_STAIRS.get(), ItemRegistry.FROSTIUM_BRICKS_SLAB.get(), "_from_cutting" ,consumer);
+        metalBricksRecipes(ItemRegistry.ZINC_BRICKS.get(), ItemRegistry.ZINC_BRICKS_STAIRS.get(), ItemRegistry.ZINC_BRICKS_SLAB.get(), consumer);
+        metalBricksCuttingRecipes(ItemRegistry.ZINC_BRICKS.get(), ItemRegistry.ZINC_BRICKS_STAIRS.get(), ItemRegistry.ZINC_BRICKS_SLAB.get(), "_from_cutting" ,consumer);
+        metalDecoRecipes(ItemRegistry.ZINC_INGOT.get(), ItemRegistry.ZINC_NUGGET.get(), ItemRegistry.ZINC_LANTERN.get(), ItemRegistry.ZINC_CHAIN.get(), ItemRegistry.ZINC_BARS.get(), consumer);
+        metalDecoRecipes(ItemRegistry.FROSTIUM_INGOT.get(), ItemRegistry.FROSTIUM_NUGGET.get(), ItemRegistry.FROSTIUM_LANTERN.get(), ItemRegistry.FROSTIUM_CHAIN.get(), ItemRegistry.FROSTIUM_BARS.get(), consumer);
+        metalDecoRecipes(ItemRegistry.PERKIN_INGOT.get(), ItemRegistry.PERKIN_NUGGET.get(), ItemRegistry.PERKIN_LANTERN.get(), ItemRegistry.PERKIN_CHAIN.get(), ItemRegistry.PERKIN_BARS.get(), consumer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ItemRegistry.PERKIN_BRICKS.get(), 32)
+                .pattern("111")
+                .pattern("121")
+                .pattern("111")
+                .define('1', Items.GOLD_INGOT)
+                .define('2', ItemRegistry.PERKIN_INGOT.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.PERKIN_INGOT.get()))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.PERKIN_BRICKS.get().toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ItemRegistry.FROSTIUM_BRICKS.get(), 32)
+                .pattern("111")
+                .pattern("121")
+                .pattern("111")
+                .define('1', Items.IRON_INGOT)
+                .define('2', ItemRegistry.FROSTIUM_INGOT.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.FROSTIUM_INGOT.get()))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.FROSTIUM_BRICKS.get().toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ItemRegistry.ZINC_BRICKS.get(), 32)
+                .pattern("111")
+                .pattern("121")
+                .pattern("111")
+                .define('1', Items.COPPER_INGOT)
+                .define('2', ItemRegistry.ZINC_INGOT.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.ZINC_INGOT.get()))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.ZINC_BRICKS.get().toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemRegistry.RAW_FROSTIUM_BLOCK.get())
+                .pattern("111")
+                .pattern("111")
+                .pattern("111")
+                .define('1', ItemRegistry.RAW_FROSTIUM.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.PEA.get()))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.RAW_FROSTIUM_BLOCK.get().toString()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemRegistry.RAW_FROSTIUM.get(), 9)
+                .requires(ItemRegistry.RAW_FROSTIUM_BLOCK.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.RAW_FROSTIUM.get() + "_from_block"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemRegistry.RAW_ZINC_BLOCK.get())
+                .pattern("111")
+                .pattern("111")
+                .pattern("111")
+                .define('1', ItemRegistry.RAW_ZINC.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.PEA.get()))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.RAW_ZINC_BLOCK.get().toString()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemRegistry.RAW_ZINC.get(), 9)
+                .requires(ItemRegistry.RAW_ZINC_BLOCK.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.RAW_ZINC.get() + "_from_block"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemRegistry.RAW_PERKIN_BLOCK.get())
+                .pattern("111")
+                .pattern("111")
+                .pattern("111")
+                .define('1', ItemRegistry.RAW_PERKIN.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.PEA.get()))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.RAW_PERKIN_BLOCK.get().toString()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemRegistry.RAW_PERKIN.get(), 9)
+                .requires(ItemRegistry.RAW_PERKIN_BLOCK.get())
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.RAW_PERKIN.get() + "_from_block"));
+
+        //西兰花木
+        woodenBlockRecipes(
+                ItemRegistry.BROCCOLI_PLANKS.get(),
+                ItemRegistry.BROCCOLI_STAIRS.get(),
+                ItemRegistry.BROCCOLI_SLAB.get(),
+                ItemRegistry.BROCCOLI_FENCE.get(),
+                ItemRegistry.BROCCOLI_FENCE_GATE.get(),
+                ItemRegistry.BROCCOLI_DOOR.get(),
+                ItemRegistry.BROCCOLI_TRAPDOOR.get(),
+                ItemRegistry.BROCCOLI_BUTTON.get(),
+                ItemRegistry.BROCCOLI_PRESSURE_PLATE.get(),
+                ItemRegistry.BROCCOLI_SIGN.get(),
+                consumer
+        );
+        logRecipes(
+                ItemRegistry.BROCCOLI_STEM.get(),
+                ItemRegistry.BROCCOLI_PLANKS.get(),
+                ItemRegistry.BROCCOLI_BURL.get(),
+                ItemRegistry.BROCCOLI_HANGING_SIGN.get(),
+                consumer
+        );
         //彩虹
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ItemRegistry.RAINBOW_FISHING_ROD.get())
                 .pattern("  2")
@@ -1456,6 +1545,25 @@ public class RecipeGenerator extends RecipeProvider {
                 .requires(Items.SPIDER_EYE)
                 .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.TODAYS_MENU.get()))
                 .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.WANTED_LIST.get().toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemRegistry.POKE_BALL.get())
+                .pattern("111")
+                .pattern("232")
+                .pattern("444")
+                .define('1', Items.REDSTONE)
+                .define('2', Items.OBSIDIAN)
+                .define('3', Items.ENDER_CHEST)
+                .define('4', Items.IRON_INGOT)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.ENDER_CHEST))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.POKE_BALL.get().toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemRegistry.DOPPELGANGER.get())
+                .pattern(" 1 ")
+                .pattern("232")
+                .pattern(" 2 ")
+                .define('1', Items.PLAYER_HEAD)
+                .define('2', Items.HAY_BLOCK)
+                .define('3', Items.ARMOR_STAND)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.PLAYER_HEAD))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, ItemRegistry.DOPPELGANGER.get().toString()));
 
         /*
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ItemRegistry.NETHERITE_SWISS_ARMY_KNIFE.get())
@@ -1623,6 +1731,31 @@ public class RecipeGenerator extends RecipeProvider {
                 .save(consumer, new ResourceLocation(StarMeowCraft.MODID, wall.toString()));
     }
 
+    private static void metalDecoRecipes(ItemLike ingot, ItemLike nugget, ItemLike lantern, ItemLike chain, ItemLike bars, Consumer<FinishedRecipe> consumer) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, lantern)
+                .pattern("111")
+                .pattern("121")
+                .pattern("111")
+                .define('1', nugget)
+                .define('2', Items.TORCH)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ingot))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, lantern.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, bars, 16)
+                .pattern("111")
+                .pattern("111")
+                .define('1', ingot)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ingot))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, bars.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, chain)
+                .pattern("1")
+                .pattern("2")
+                .pattern("1")
+                .define('1', nugget)
+                .define('2', ingot)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ingot))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, chain.toString()));
+    }
+
     private static void stoneBricksCuttingRecipes(ItemLike block, ItemLike stairs, ItemLike slab, ItemLike wall, String info, Consumer<FinishedRecipe> consumer) {
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(block), RecipeCategory.DECORATIONS, slab, 2)
                 .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
@@ -1633,6 +1766,127 @@ public class RecipeGenerator extends RecipeProvider {
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(block), RecipeCategory.DECORATIONS, wall)
                 .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
                 .save(consumer, new ResourceLocation(StarMeowCraft.MODID, wall + info));
+    }
+
+    private static void metalBricksRecipes(ItemLike block, ItemLike stairs, ItemLike slab, Consumer<FinishedRecipe> consumer) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, stairs, 4)
+                .pattern("1  ")
+                .pattern("11 ")
+                .pattern("111")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, stairs.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, stairs, 4)
+                .pattern("  1")
+                .pattern(" 11")
+                .pattern("111")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, stairs + "_1"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, slab, 6)
+                .pattern("111")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, slab.toString()));
+    }
+
+    private static void metalBricksCuttingRecipes(ItemLike block, ItemLike stairs, ItemLike slab, String info, Consumer<FinishedRecipe> consumer) {
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(block), RecipeCategory.DECORATIONS, slab, 2)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, slab + info));
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(block), RecipeCategory.DECORATIONS, stairs)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, stairs + info));
+    }
+
+    private static void woodenBlockRecipes(ItemLike block, ItemLike stairs, ItemLike slab, ItemLike fence, ItemLike fenceGate ,ItemLike door, ItemLike trapDoor, ItemLike button, ItemLike pressurePlate, ItemLike sign, Consumer<FinishedRecipe> consumer) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, stairs, 4)
+                .pattern("1  ")
+                .pattern("11 ")
+                .pattern("111")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, stairs.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, stairs, 4)
+                .pattern("  1")
+                .pattern(" 11")
+                .pattern("111")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, stairs + "_1"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, slab, 6)
+                .pattern("111")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, slab.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, fence, 4)
+                .pattern("121")
+                .pattern("121")
+                .define('1', block)
+                .define('2', Items.STICK)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, fence.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, fenceGate)
+                .pattern("212")
+                .pattern("212")
+                .define('1', block)
+                .define('2', Items.STICK)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, fenceGate.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, door, 3)
+                .pattern("11")
+                .pattern("11")
+                .pattern("11")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, door.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, trapDoor, 2)
+                .pattern("111")
+                .pattern("111")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, trapDoor.toString()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, button)
+                .requires(block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, button.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, pressurePlate)
+                .pattern("11")
+                .define('1', block)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, pressurePlate.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, sign, 3)
+                .pattern("111")
+                .pattern("111")
+                .pattern(" 2 ")
+                .define('1', block)
+                .define('2', Items.STICK)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(block))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, sign.toString()));
+    }
+    private static void logRecipes(ItemLike log, ItemLike planks, ItemLike wood, ItemLike hangingSign, Consumer<FinishedRecipe> consumer) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, planks, 4)
+                .requires(log)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, planks.toString()));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, wood, 3)
+                .pattern("11")
+                .pattern("11")
+                .define('1', log)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(log))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, wood.toString()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, planks, 4)
+                .requires(wood)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, planks + "_from_wood"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, hangingSign, 6)
+                .pattern("2 2")
+                .pattern("111")
+                .pattern("111")
+                .define('1', log)
+                .define('2', Items.CHAIN)
+                .unlockedBy("crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(log))
+                .save(consumer, new ResourceLocation(StarMeowCraft.MODID, hangingSign.toString()));
     }
 
     private static void furPuring(ItemLike input, ItemLike output, Consumer<FinishedRecipe> consumer){

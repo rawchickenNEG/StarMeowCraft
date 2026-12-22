@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/chain",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "smc:block/frostium_chain",
+    "particle": "smc:block/frostium_chain"
+  }
+}

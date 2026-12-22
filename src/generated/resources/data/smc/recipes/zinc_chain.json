@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "smc:zinc_nugget"
+    },
+    "2": {
+      "item": "smc:zinc_ingot"
+    }
+  },
+  "pattern": [
+    "1",
+    "2",
+    "1"
+  ],
+  "result": {
+    "item": "smc:zinc_chain"
+  },
+  "show_notification": true
+}

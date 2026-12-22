@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": {
+    "item": "smc:frostium_bricks"
+  },
+  "result": "smc:frostium_bricks_stairs"
+}

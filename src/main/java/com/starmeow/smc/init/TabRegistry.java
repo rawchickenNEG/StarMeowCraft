@@ -4,8 +4,7 @@ import com.starmeow.smc.StarMeowCraft;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -22,6 +21,7 @@ public class TabRegistry {
                 output.accept(ItemRegistry.BLUE_ICE_FROSTIUM_ORE.get());
                 output.accept(ItemRegistry.FROSTIUM_BLOCK.get());
                 output.accept(ItemRegistry.RAW_FROSTIUM.get());
+                output.accept(ItemRegistry.RAW_FROSTIUM_BLOCK.get());
                 output.accept(ItemRegistry.FROSTIUM_INGOT.get());
                 output.accept(ItemRegistry.FROSTIUM_NUGGET.get());
                 output.accept(ItemRegistry.FROST_EYE.get());
@@ -30,6 +30,7 @@ public class TabRegistry {
                 output.accept(ItemRegistry.DEEPSLATE_PERKIN_ORE.get());
                 output.accept(ItemRegistry.PERKIN_BLOCK.get());
                 output.accept(ItemRegistry.RAW_PERKIN.get());
+                output.accept(ItemRegistry.RAW_PERKIN_BLOCK.get());
                 output.accept(ItemRegistry.PERKIN_INGOT.get());
                 output.accept(ItemRegistry.PERKIN_NUGGET.get());
                 output.accept(ItemRegistry.STAR_DUST.get());
@@ -43,6 +44,7 @@ public class TabRegistry {
                 output.accept(ItemRegistry.END_ZINC_ORE.get());
                 output.accept(ItemRegistry.ZINC_BLOCK.get());
                 output.accept(ItemRegistry.RAW_ZINC.get());
+                output.accept(ItemRegistry.RAW_ZINC_BLOCK.get());
                 output.accept(ItemRegistry.ZINC_INGOT.get());
                 output.accept(ItemRegistry.ZINC_NUGGET.get());
 
@@ -71,6 +73,7 @@ public class TabRegistry {
                 output.accept(ItemRegistry.ANCIENT_SMITHING_TABLE.get());
                 output.accept(ItemRegistry.POTATO_SERVER.get());
                 output.accept(ItemRegistry.CALIBUR_BLOCK.get());
+                output.accept(ItemRegistry.ROAD_SIGN_BLOCK.get());
                 output.accept(ItemRegistry.WATER_DISPENSER.get());
                 output.accept(ItemRegistry.FRIDGE.get());
                 output.accept(ItemRegistry.EASTER_BUNNY_EGG.get());
@@ -112,6 +115,8 @@ public class TabRegistry {
                 output.accept(ItemRegistry.GOLDEN_HANGER.get());
                 output.accept(ItemRegistry.INFINITE_FUEL.get());
                 output.accept(ItemRegistry.REWARD_BAG.get());
+                output.accept(ItemRegistry.POKE_BALL.get());
+                output.accept(ItemRegistry.DOPPELGANGER.get());
 
                 output.accept(ItemRegistry.EASTER_BUNNY_SPAWN_EGG.get());
                 output.accept(ItemRegistry.CLOUDIAN_SPAWN_EGG.get());
@@ -274,6 +279,39 @@ public class TabRegistry {
                 output.accept(ItemRegistry.CLOUD_BRICKS_STAIRS.get());
                 output.accept(ItemRegistry.CLOUD_BRICKS_SLAB.get());
                 output.accept(ItemRegistry.CLOUD_BRICKS_WALL.get());
+                output.accept(ItemRegistry.CLOUD_TRAPDOOR.get());
+                output.accept(ItemRegistry.BROCCOLI_PLANKS.get());
+                output.accept(ItemRegistry.BROCCOLI_STEM.get());
+                output.accept(ItemRegistry.BROCCOLI_BURL.get());
+                output.accept(ItemRegistry.BROCCOLI_FLORETS.get());
+                output.accept(ItemRegistry.BROCCOLI_STAIRS.get());
+                output.accept(ItemRegistry.BROCCOLI_SLAB.get());
+                output.accept(ItemRegistry.BROCCOLI_SIGN.get());
+                output.accept(ItemRegistry.BROCCOLI_HANGING_SIGN.get());
+                output.accept(ItemRegistry.BROCCOLI_DOOR.get());
+                output.accept(ItemRegistry.BROCCOLI_TRAPDOOR.get());
+                output.accept(ItemRegistry.BROCCOLI_PRESSURE_PLATE.get());
+                output.accept(ItemRegistry.BROCCOLI_FENCE.get());
+                output.accept(ItemRegistry.BROCCOLI_FENCE_GATE.get());
+                output.accept(ItemRegistry.BROCCOLI_BUTTON.get());
+                output.accept(ItemRegistry.FROSTIUM_BRICKS.get());
+                output.accept(ItemRegistry.FROSTIUM_BRICKS_STAIRS.get());
+                output.accept(ItemRegistry.FROSTIUM_BRICKS_SLAB.get());
+                output.accept(ItemRegistry.FROSTIUM_BARS.get());
+                output.accept(ItemRegistry.FROSTIUM_CHAIN.get());
+                output.accept(ItemRegistry.FROSTIUM_LANTERN.get());
+                output.accept(ItemRegistry.PERKIN_BRICKS.get());
+                output.accept(ItemRegistry.PERKIN_BRICKS_STAIRS.get());
+                output.accept(ItemRegistry.PERKIN_BRICKS_SLAB.get());
+                output.accept(ItemRegistry.PERKIN_BARS.get());
+                output.accept(ItemRegistry.PERKIN_CHAIN.get());
+                output.accept(ItemRegistry.PERKIN_LANTERN.get());
+                output.accept(ItemRegistry.ZINC_BRICKS.get());
+                output.accept(ItemRegistry.ZINC_BRICKS_STAIRS.get());
+                output.accept(ItemRegistry.ZINC_BRICKS_SLAB.get());
+                output.accept(ItemRegistry.ZINC_BARS.get());
+                output.accept(ItemRegistry.ZINC_CHAIN.get());
+                output.accept(ItemRegistry.ZINC_LANTERN.get());
             }).build());
     public static final RegistryObject<CreativeModeTab> GEAR_TAB = CREATIVE_MODE_TABS.register("smc_gear_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.smc_gear_tab"))
@@ -381,6 +419,7 @@ public class TabRegistry {
                 output.accept(ItemRegistry.WANTED_LIST.get());
                 output.accept(ItemRegistry.REWARD_BAG.get());
                 //output.accept(ItemRegistry.DOCKING_STATION.get());
+                output.accept(ItemRegistry.DOPPELGANGER.get());
 
                 //特殊
                 output.accept(ItemRegistry.MCR_SWORD.get());

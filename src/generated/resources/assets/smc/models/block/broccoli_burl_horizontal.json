@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "smc:block/broccoli_stem",
+    "side": "smc:block/broccoli_stem"
+  }
+}

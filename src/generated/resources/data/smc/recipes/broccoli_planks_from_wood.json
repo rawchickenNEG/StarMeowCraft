@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "smc:broccoli_burl"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "smc:broccoli_planks"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "smc:broccoli_stem"
+    },
+    "2": {
+      "item": "minecraft:chain"
+    }
+  },
+  "pattern": [
+    "2 2",
+    "111",
+    "111"
+  ],
+  "result": {
+    "count": 6,
+    "item": "smc:broccoli_hanging_sign"
+  },
+  "show_notification": true
+}

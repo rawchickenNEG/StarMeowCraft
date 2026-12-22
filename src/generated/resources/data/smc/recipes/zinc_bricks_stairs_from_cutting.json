@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": {
+    "item": "smc:zinc_bricks"
+  },
+  "result": "smc:zinc_bricks_stairs"
+}

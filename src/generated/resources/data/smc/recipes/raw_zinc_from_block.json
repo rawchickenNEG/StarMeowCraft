@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "smc:raw_zinc_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "smc:raw_zinc"
+  }
+}

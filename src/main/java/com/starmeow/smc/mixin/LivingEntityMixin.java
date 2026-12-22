@@ -7,7 +7,9 @@ import com.starmeow.smc.init.ItemRegistry;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.common.ForgeMod;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -86,5 +88,17 @@ public abstract class LivingEntityMixin {
             entity.setSharedFlag(7, flag);
         }
         ci.cancel();
+    }
+
+    @Inject(
+            method = "getAttributeValue(Lnet/minecraft/world/entity/ai/attributes/Attribute;)D",
+            at = @At("RETURN"),
+            cancellable = true
+    )
+    private void smc$restoreAttributeValue(Attribute attribute, CallbackInfoReturnable<Float> cir) {
+        LivingEntity self = (LivingEntity)(Object)this;
+        if(CuriosHelper.hasCharm(self, ItemRegistry.FROSTIUM_SHACKLES.get()) && attribute == ForgeMod.STEP_HEIGHT_ADDITION.get()){
+            cir.setReturnValue((float)self.getAttributeBaseValue(ForgeMod.STEP_HEIGHT_ADDITION.get()));
+        }
     }
 }

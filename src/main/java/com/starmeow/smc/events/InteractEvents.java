@@ -497,11 +497,13 @@ public class InteractEvents {
         if (!event.getEntity().level().isClientSide && event.getEntity() instanceof Mob mob){
             //if(mob.hasEffect(PotionEffectRegistry.NO_PEACE.get())) return;
             LivingEntity living = event.getNewTarget();
-            if(living != null && living.hasEffect(PotionEffectRegistry.PEACE.get())){
-                event.setCanceled(true);
-                mob.setTarget(null);
-                if (mob instanceof NeutralMob neutral) {
-                    neutral.stopBeingAngry();
+            if(mob.addEffect(new MobEffectInstance(PotionEffectRegistry.PEACE.get(), 1, 0, true, false, false))){
+                if(living != null && living.hasEffect(PotionEffectRegistry.PEACE.get())){
+                    event.setCanceled(true);
+                    mob.setTarget(null);
+                    if (mob instanceof NeutralMob neutral) {
+                        neutral.stopBeingAngry();
+                    }
                 }
             }
         }

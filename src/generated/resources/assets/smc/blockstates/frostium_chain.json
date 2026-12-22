@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "smc:block/frostium_chain",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "smc:block/frostium_chain"
+    },
+    "axis=z": {
+      "model": "smc:block/frostium_chain",
+      "x": 90
+    }
+  }
+}

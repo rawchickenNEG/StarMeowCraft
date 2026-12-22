@@ -315,13 +315,6 @@ public class AttackEvents {
                 }
             }
              */
-
-            /*
-            //受到攻击解除安康
-            if(source.hasEffect(PotionEffectRegistry.PEACE.get())){
-                entity.addEffect(new MobEffectInstance(PotionEffectRegistry.NO_PEACE.get(), 1200));
-            }
-            */
         }
         }
     }

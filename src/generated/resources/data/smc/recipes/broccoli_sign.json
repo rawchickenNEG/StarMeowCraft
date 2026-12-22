@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "smc:broccoli_planks"
+    },
+    "2": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "111",
+    "111",
+    " 2 "
+  ],
+  "result": {
+    "count": 3,
+    "item": "smc:broccoli_sign"
+  },
+  "show_notification": true
+}

@@ -1,6 +1,8 @@
 package com.starmeow.smc.items;
 
 import com.starmeow.smc.helper.BlockHelper;
+import com.starmeow.smc.init.BlockRegistry;
+import com.starmeow.smc.worldgen.BroccoliTreeGrower;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -18,8 +20,8 @@ public class SuperBonemeal extends TippedItems{
     public InteractionResult useOn(UseOnContext ctx) {
         Level level = ctx.getLevel();
         if(level instanceof ServerLevel serverLevel){
-            boolean used = false;
             BlockPos pos = ctx.getClickedPos();
+            boolean used = false;
             int r = 6;
             for (BlockPos tmpPos : BlockPos.withinManhattan(pos, r * 2 + 1, r * 2 + 1, r * 2 + 1)){
                 if(Math.round(BlockHelper.getBlockPosDistance(tmpPos, pos)) <= r){

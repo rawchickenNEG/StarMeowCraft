@@ -2,6 +2,10 @@
   "values": [
     "smc:cloud_stairs",
     "smc:cloud_floor_stairs",
-    "smc:cloud_bricks_stairs"
+    "smc:cloud_bricks_stairs",
+    "smc:frostium_bricks_stairs",
+    "smc:perkin_bricks_stairs",
+    "smc:zinc_bricks_stairs",
+    "smc:broccoli_stairs"
   ]
 }

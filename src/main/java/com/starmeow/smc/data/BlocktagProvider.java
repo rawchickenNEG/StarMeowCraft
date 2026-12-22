@@ -2,6 +2,7 @@ package com.starmeow.smc.data;
 
 import com.starmeow.smc.StarMeowCraft;
 import com.starmeow.smc.init.BlockRegistry;
+import com.starmeow.smc.init.ItemRegistry;
 import com.starmeow.smc.tags.SMCTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -37,7 +38,29 @@ public class BlocktagProvider extends BlockTagsProvider {
                         BlockRegistry.ZINC_BLOCK.get(),
                         BlockRegistry.ZINC_ORE.get(),
                         BlockRegistry.TUFF_ZINC_ORE.get(),
-                        BlockRegistry.END_ZINC_ORE.get()
+                        BlockRegistry.END_ZINC_ORE.get(),
+                        BlockRegistry.RAW_PERKIN_BLOCK.get(),
+                        BlockRegistry.RAW_ZINC_BLOCK.get(),
+                        BlockRegistry.RAW_FROSTIUM_BLOCK.get(),
+                        BlockRegistry.FROSTIUM_BRICKS.get(),
+                        BlockRegistry.FROSTIUM_BRICKS_STAIRS.get(),
+                        BlockRegistry.FROSTIUM_BRICKS_SLAB.get(),
+                        BlockRegistry.FROSTIUM_BARS.get(),
+                        BlockRegistry.FROSTIUM_CHAIN.get(),
+                        BlockRegistry.PERKIN_BRICKS.get(),
+                        BlockRegistry.PERKIN_BRICKS_STAIRS.get(),
+                        BlockRegistry.PERKIN_BRICKS_SLAB.get(),
+                        BlockRegistry.PERKIN_BARS.get(),
+                        BlockRegistry.PERKIN_CHAIN.get(),
+                        BlockRegistry.ZINC_BRICKS.get(),
+                        BlockRegistry.ZINC_BRICKS_STAIRS.get(),
+                        BlockRegistry.ZINC_BRICKS_SLAB.get(),
+                        BlockRegistry.ZINC_BARS.get(),
+                        BlockRegistry.ZINC_CHAIN.get(),
+                        BlockRegistry.ZINC_LANTERN.get(),
+                        BlockRegistry.PERKIN_LANTERN.get(),
+                        BlockRegistry.FROSTIUM_LANTERN.get(),
+                        BlockRegistry.ROAD_SIGN.get()
                 );
 
         this.tag(BlockTags.MINEABLE_WITH_HOE)
@@ -57,7 +80,12 @@ public class BlocktagProvider extends BlockTagsProvider {
                         BlockRegistry.CLOUD_BRICKS_STAIRS.get(),
                         BlockRegistry.CLOUD_SLAB.get(),
                         BlockRegistry.CLOUD_FLOOR_SLAB.get(),
-                        BlockRegistry.CLOUD_BRICKS_SLAB.get()
+                        BlockRegistry.CLOUD_BRICKS_SLAB.get(),
+                        BlockRegistry.BROCCOLI_FLORETS.get()
+                );
+        this.tag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .add(
+                        BlockRegistry.ROAD_SIGN.get()
                 );
 
         this.tag(BlockTags.WALLS)
@@ -67,25 +95,54 @@ public class BlocktagProvider extends BlockTagsProvider {
                         BlockRegistry.CLOUD_BRICKS_WALL.get()
                 );
 
+        this.tag(BlockTags.FENCES)
+                .add(
+                        BlockRegistry.BROCCOLI_FENCE.get()
+                );
+        this.tag(BlockTags.FENCE_GATES)
+                .add(
+                        BlockRegistry.BROCCOLI_FENCE_GATE.get()
+                );
         this.tag(BlockTags.STAIRS)
                 .add(
                         BlockRegistry.CLOUD_STAIRS.get(),
                         BlockRegistry.CLOUD_FLOOR_STAIRS.get(),
-                        BlockRegistry.CLOUD_BRICKS_STAIRS.get()
+                        BlockRegistry.CLOUD_BRICKS_STAIRS.get(),
+                        BlockRegistry.FROSTIUM_BRICKS_STAIRS.get(),
+                        BlockRegistry.PERKIN_BRICKS_STAIRS.get(),
+                        BlockRegistry.ZINC_BRICKS_STAIRS.get(),
+                        BlockRegistry.BROCCOLI_STAIRS.get()
                 );
 
         this.tag(BlockTags.SLABS)
                 .add(
                         BlockRegistry.CLOUD_SLAB.get(),
                         BlockRegistry.CLOUD_FLOOR_SLAB.get(),
-                        BlockRegistry.CLOUD_BRICKS_SLAB.get()
+                        BlockRegistry.CLOUD_BRICKS_SLAB.get(),
+                        BlockRegistry.FROSTIUM_BRICKS_SLAB.get(),
+                        BlockRegistry.PERKIN_BRICKS_SLAB.get(),
+                        BlockRegistry.ZINC_BRICKS_SLAB.get(),
+                        BlockRegistry.BROCCOLI_SLAB.get()
                 );
 
         this.tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(
                         BlockRegistry.BROCCOLI_CRATE_BLOCK.get(),
-                        BlockRegistry.PEA_CRATE_BLOCK.get()
-                );
+                        BlockRegistry.PEA_CRATE_BLOCK.get(),
+                        BlockRegistry.BROCCOLI_STEM.get(),
+                        BlockRegistry.BROCCOLI_BURL.get(),
+                        BlockRegistry.BROCCOLI_PLANKS.get(),
+                        BlockRegistry.BROCCOLI_STAIRS.get(),
+                        BlockRegistry.BROCCOLI_SLAB.get(),
+                        BlockRegistry.BROCCOLI_FENCE.get(),
+                        BlockRegistry.BROCCOLI_FENCE_GATE.get(),
+                        BlockRegistry.BROCCOLI_BUTTON.get(),
+                        BlockRegistry.BROCCOLI_PRESSURE_PLATE.get(),
+                        BlockRegistry.BROCCOLI_TRAPDOOR.get(),
+                        BlockRegistry.BROCCOLI_SIGN.get(),
+                        BlockRegistry.BROCCOLI_HANGING_SIGN.get(),
+                        BlockRegistry.BROCCOLI_DOOR.get()
+                        );
 
         this.tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(
@@ -99,7 +156,10 @@ public class BlocktagProvider extends BlockTagsProvider {
                         BlockRegistry.ZINC_BLOCK.get(),
                         BlockRegistry.ZINC_ORE.get(),
                         BlockRegistry.TUFF_ZINC_ORE.get(),
-                        BlockRegistry.END_ZINC_ORE.get()
+                        BlockRegistry.END_ZINC_ORE.get(),
+                        BlockRegistry.RAW_PERKIN_BLOCK.get(),
+                        BlockRegistry.RAW_ZINC_BLOCK.get(),
+                        BlockRegistry.RAW_FROSTIUM_BLOCK.get()
                 );
 
         this.tag(BlockTags.ANVIL)

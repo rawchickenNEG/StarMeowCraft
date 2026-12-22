@@ -2,6 +2,7 @@ package com.starmeow.smc.init;
 
 import com.starmeow.smc.StarMeowCraft;
 import com.starmeow.smc.helper.Wobble;
+import com.starmeow.smc.items.DoppelgangerItem;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -54,6 +55,9 @@ public class PropertyRegistry {
         ItemProperties.register(ItemRegistry.CANDY_JAR.get(), new ResourceLocation("foodlevel"), (itemstack, level, entity, number) -> {
             CompoundTag tag = itemstack.getTag();
             return tag != null ? tag.getInt("SMCFoodBagStored") : 0.0F;
+        });
+        ItemProperties.register(ItemRegistry.DOPPELGANGER.get(), new ResourceLocation("armor_value"), (itemstack, level, entity, number) -> {
+            return DoppelgangerItem.getArmorValueForDisplay(itemstack);
         });
         ItemProperties.register(ItemRegistry.FROSTIUM_BOW.get(), new ResourceLocation("pull"), (p_174635_, p_174636_, p_174637_, p_174638_) -> {
             if (p_174637_ == null) {

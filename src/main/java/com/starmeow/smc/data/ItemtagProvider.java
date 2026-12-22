@@ -190,5 +190,44 @@ public class ItemtagProvider extends ItemTagsProvider {
                         ItemRegistry.CLOUD_PILLAR.get(),
                         ItemRegistry.CLOUD_BRICKS.get()
                 );
+
+        //木制品
+        this.tag(ItemTags.LOGS_THAT_BURN).add(
+                ItemRegistry.BROCCOLI_STEM.get(),
+                ItemRegistry.BROCCOLI_BURL.get()
+        );
+        this.tag(ItemTags.PLANKS).add(
+                ItemRegistry.BROCCOLI_PLANKS.get()
+        );
+        this.tag(ItemTags.WOODEN_STAIRS).add(
+                ItemRegistry.BROCCOLI_STAIRS.get()
+        );
+        this.tag(ItemTags.WOODEN_SLABS).add(
+                ItemRegistry.BROCCOLI_SLAB.get()
+        );
+        this.tag(ItemTags.WOODEN_FENCES).add(
+                ItemRegistry.BROCCOLI_FENCE.get()
+        );
+        this.tag(ItemTags.FENCE_GATES).add(
+                ItemRegistry.BROCCOLI_FENCE_GATE.get()
+        );
+        this.tag(ItemTags.WOODEN_DOORS).add(
+                ItemRegistry.BROCCOLI_DOOR.get()
+        );
+        this.tag(ItemTags.WOODEN_TRAPDOORS).add(
+                ItemRegistry.BROCCOLI_TRAPDOOR.get()
+        );
+        this.tag(ItemTags.WOODEN_PRESSURE_PLATES).add(
+                ItemRegistry.BROCCOLI_PRESSURE_PLATE.get()
+        );
+        this.tag(ItemTags.WOODEN_BUTTONS).add(
+                ItemRegistry.BROCCOLI_BUTTON.get()
+        );
+        this.tag(ItemTags.SIGNS).add(
+                ItemRegistry.BROCCOLI_SIGN.get()
+        );
+        this.tag(ItemTags.HANGING_SIGNS).add(
+                ItemRegistry.BROCCOLI_HANGING_SIGN.get()
+        );
     }
 }

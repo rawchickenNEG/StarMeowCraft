@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "smc:block/road_sign_bottom"
+    },
+    "facing=east,part=0": {
+      "model": "smc:block/road_sign_bottom",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "smc:block/road_sign_bottom",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "smc:block/road_sign_bottom",
+      "y": 270
+    },
+    "facing=north,part=1": {
+      "model": "smc:block/road_sign_middle"
+    },
+    "facing=east,part=1": {
+      "model": "smc:block/road_sign_middle",
+      "y": 90
+    },
+    "facing=south,part=1": {
+      "model": "smc:block/road_sign_middle",
+      "y": 180
+    },
+    "facing=west,part=1": {
+      "model": "smc:block/road_sign_middle",
+      "y": 270
+    },
+    "facing=north,part=2": {
+      "model": "smc:block/road_sign_top"
+    },
+    "facing=east,part=2": {
+      "model": "smc:block/road_sign_top",
+      "y": 90
+    },
+    "facing=south,part=2": {
+      "model": "smc:block/road_sign_top",
+      "y": 180
+    },
+    "facing=west,part=2": {
+      "model": "smc:block/road_sign_top",
+      "y": 270
+    }
+  }
+}

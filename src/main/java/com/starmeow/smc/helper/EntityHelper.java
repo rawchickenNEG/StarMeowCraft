@@ -8,8 +8,10 @@ import com.starmeow.smc.init.EnchantmentRegistry;
 import com.starmeow.smc.init.EntityTypeRegistry;
 import com.starmeow.smc.init.ItemRegistry;
 import com.starmeow.smc.items.DevourSword;
+import com.starmeow.smc.items.DoppelgangerItem;
 import com.starmeow.smc.items.Zenish;
 import com.starmeow.smc.mixin.LivingEntityInvoker;
+import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -19,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
@@ -206,6 +209,36 @@ public class EntityHelper {
         } finally {
             inventory.setItem(slot, originalMainHand);
             access.invokeDetectEquipmentUpdates();
+        }
+    }
+
+    public static void runWithArmor(ServerPlayer player, ItemStack storage, Runnable action) {
+        NonNullList<ItemStack> storedArmor = DoppelgangerItem.getStoredArmor(storage);
+        NonNullList<ItemStack> originalArmor = NonNullList.withSize(4, ItemStack.EMPTY);
+        var inventory = player.getInventory();
+        LivingEntityInvoker access = (LivingEntityInvoker) player;
+        for (int i = 0; i < 4; i++) {
+            originalArmor.set(i, inventory.armor.get(i));
+        }
+        try {
+            for (int i = 0; i < 4; i++) {
+                inventory.armor.set(i, storedArmor.get(i));
+            }
+            access.invokeDetectEquipmentUpdates();
+            action.run();
+        } finally {
+            for (int i = 0; i < 4; i++) {
+                storedArmor.set(i, inventory.armor.get(i));
+            }
+            for (int i = 0; i < 4; i++) {
+                inventory.armor.set(i, originalArmor.get(i));
+            }
+            try {
+                DoppelgangerItem.setStoredArmor(storage, storedArmor);
+            } finally {
+                access.invokeDetectEquipmentUpdates();
+                inventory.setChanged();
+            }
         }
     }
 
