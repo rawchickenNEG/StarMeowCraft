@@ -49,43 +49,43 @@ public class BlockHelper {
     }
 
     public static boolean isAgedBlock(final BlockState state){
-      return state.getProperties().stream().anyMatch(prop ->
-          prop instanceof IntegerProperty && prop.getName().equalsIgnoreCase("age")
-      );
+        return state.getProperties().stream().anyMatch(prop ->
+            prop instanceof IntegerProperty && prop.getName().equalsIgnoreCase("age")
+        );
     }
 
     @Nonnull
     public static BlockState setBlockAge(final BlockState state, final int age){
-      if (!isAgedBlock(state)) {
-        return state;
-      }
-      
-      final IntegerProperty intProp = getStateAgeProperty(state);
-      if (Objects.isNull(intProp)) {
-        return state;
-      }
-      
-      final int max = intProp.max;
-      final int min = Collections.min(intProp.getPossibleValues());
-      return state.setValue(intProp, Mth.clamp(age, min, max));
+        if (!isAgedBlock(state)) {
+            return state;
+        }
+
+        final IntegerProperty intProp = getStateAgeProperty(state);
+        if (Objects.isNull(intProp)) {
+            return state;
+        }
+
+        final int max = intProp.max;
+        final int min = Collections.min(intProp.getPossibleValues());
+        return state.setValue(intProp, Mth.clamp(age, min, max));
     }
 
     @Nonnull
     public static BlockState setBlockAgeToMax(BlockState state){
-      if (!isAgedBlock(state)) {
-        return state;
-      }
-      
-      final IntegerProperty intProp = getStateAgeProperty(state);
-      return Objects.nonNull(intProp) ? state.setValue(intProp, intProp.max) : state;
+        if (!isAgedBlock(state)) {
+            return state;
+        }
+
+        final IntegerProperty intProp = getStateAgeProperty(state);
+        return Objects.nonNull(intProp) ? state.setValue(intProp, intProp.max) : state;
     }
 
     @Nullable
     public static IntegerProperty getStateAgeProperty(final BlockState state) {
-      final Optional<Property<?>> opt = state.getProperties().stream()
-          .filter(it -> it instanceof IntegerProperty)
-          .filter(it -> it.getName().equalsIgnoreCase("age"))
-          .findFirst();
-      return (IntegerProperty) opt.orElse(null);
+        final Optional<Property<?>> opt = state.getProperties().stream()
+            .filter(it -> it instanceof IntegerProperty)
+            .filter(it -> it.getName().equalsIgnoreCase("age"))
+            .findFirst();
+        return (IntegerProperty) opt.orElse(null);
     }
 }
