@@ -1,9 +1,19 @@
 package com.starmeow.smc.helper;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Objects;
+import java.util.Optional;
 
 public class BlockHelper {
     public static float getBlockPosDistance(BlockPos pos1, BlockPos pos2){
@@ -38,38 +48,44 @@ public class BlockHelper {
         return false;
     }
 
-    public static boolean isAgedBlock(BlockState state){
-        return state.getProperties().stream().anyMatch(prop -> prop instanceof IntegerProperty && "age".equals(prop.getName().toLowerCase()));
+    public static boolean isAgedBlock(final BlockState state){
+        return state.getProperties().stream().anyMatch(prop ->
+            prop instanceof IntegerProperty && prop.getName().equalsIgnoreCase("age")
+        );
     }
 
-    public static BlockState setBlockAge(BlockState state, int age){
-        if (isAgedBlock(state)) {
-            IntegerProperty intProp = getStateAgeProperty(state);
-            if(intProp != null){
-                return state.setValue(intProp, age);
-            }
+    @Nonnull
+    public static BlockState setBlockAge(final BlockState state, final int age){
+        if (!isAgedBlock(state)) {
+            return state;
         }
-        return state;
+
+        final IntegerProperty intProp = getStateAgeProperty(state);
+        if (Objects.isNull(intProp)) {
+            return state;
+        }
+
+        final int max = intProp.max;
+        final int min = Collections.min(intProp.getPossibleValues());
+        return state.setValue(intProp, Mth.clamp(age, min, max));
     }
 
+    @Nonnull
     public static BlockState setBlockAgeToMax(BlockState state){
-        if (isAgedBlock(state)) {
-            IntegerProperty intProp = getStateAgeProperty(state);
-            if(intProp != null){
-                return state.setValue(intProp, intProp.max);
-            }
+        if (!isAgedBlock(state)) {
+            return state;
         }
-        return state;
+
+        final IntegerProperty intProp = getStateAgeProperty(state);
+        return Objects.nonNull(intProp) ? state.setValue(intProp, intProp.max) : state;
     }
 
-    public static IntegerProperty getStateAgeProperty(BlockState state){
-        if (isAgedBlock(state)) {
-            for (var prop : state.getProperties()) {
-                if (prop instanceof IntegerProperty intProp && "age".equals(intProp.getName().toLowerCase())) {
-                    return intProp;
-                }
-            }
-        }
-        return null;
+    @Nullable
+    public static IntegerProperty getStateAgeProperty(final BlockState state) {
+        final Optional<Property<?>> opt = state.getProperties().stream()
+            .filter(it -> it instanceof IntegerProperty)
+            .filter(it -> it.getName().equalsIgnoreCase("age"))
+            .findFirst();
+        return (IntegerProperty) opt.orElse(null);
     }
 }
