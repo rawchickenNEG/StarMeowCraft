@@ -12,6 +12,7 @@ import com.starmeow.smc.init.PotionEffectRegistry;
 import com.starmeow.smc.items.SwissArmyKnife;
 import com.starmeow.smc.items.curiosequipable.TodaysMenu;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -45,6 +46,7 @@ import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.TierSortingRegistry;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.entity.EntityMobGriefingEvent;
 import net.minecraftforge.event.entity.EntityMountEvent;
@@ -52,6 +54,7 @@ import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
@@ -497,8 +500,8 @@ public class InteractEvents {
         if (!event.getEntity().level().isClientSide && event.getEntity() instanceof Mob mob){
             //if(mob.hasEffect(PotionEffectRegistry.NO_PEACE.get())) return;
             LivingEntity living = event.getNewTarget();
-            if(mob.addEffect(new MobEffectInstance(PotionEffectRegistry.PEACE.get(), 1, 0, true, false, false))){
-                if(living != null && living.hasEffect(PotionEffectRegistry.PEACE.get())){
+            if(living != null && living.hasEffect(PotionEffectRegistry.PEACE.get())){
+                if(mob.canBeAffected(new MobEffectInstance(PotionEffectRegistry.PEACE.get()))){
                     event.setCanceled(true);
                     mob.setTarget(null);
                     if (mob instanceof NeutralMob neutral) {
@@ -593,4 +596,18 @@ public class InteractEvents {
             event.setMessage(Component.literal(raw).append(Component.translatable("message.smc.add_meow")));
         }
     }
+
+//    //测试
+//    @SubscribeEvent
+//    public static void onHarvestCheck(PlayerEvent.HarvestCheck event) {
+//        Player player = event.getEntity();
+//        BlockState state = event.getTargetBlock();
+//        if (event.canHarvest()) return;
+//        if (CuriosHelper.hasCharm(player, ItemRegistry.DOCKING_STATION.get())) {
+//            if (TierSortingRegistry.isCorrectTierForDrops(Tiers.NETHERITE, state)) {
+//                event.setCanHarvest(true);
+//            }
+//        }
+//    }
+
 }

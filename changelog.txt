@@ -1,5 +1,8 @@
 SMC 1.20.1 Changelog
 
+-1.2.4
+    Fix block property out of bound issue when harvesting crops which the min age stage is not 0.
+    Fix applying Peace effect incorrectly issue when mob select target.
 -1.2.3
     Add Broccoli, Perkin, Zincite, Frostium decoration blocks.
     Add Frostium Shackle config.
