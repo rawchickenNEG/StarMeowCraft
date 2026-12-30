@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "smc:mini_bedrock"
+    },
+    "2": {
+      "item": "minecraft:cyan_concrete"
+    }
+  },
+  "pattern": [
+    "212",
+    "121",
+    "212"
+  ],
+  "result": {
+    "item": "minecraft:structure_void"
+  },
+  "show_notification": true
+}

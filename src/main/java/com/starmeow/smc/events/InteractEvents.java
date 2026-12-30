@@ -9,6 +9,7 @@ import com.starmeow.smc.init.BlockRegistry;
 import com.starmeow.smc.init.EnchantmentRegistry;
 import com.starmeow.smc.init.ItemRegistry;
 import com.starmeow.smc.init.PotionEffectRegistry;
+import com.starmeow.smc.items.BarrierPickaxeItem;
 import com.starmeow.smc.items.SwissArmyKnife;
 import com.starmeow.smc.items.curiosequipable.TodaysMenu;
 import net.minecraft.ChatFormatting;
@@ -58,6 +59,8 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
@@ -229,6 +232,14 @@ public class InteractEvents {
             if(event.getExpToDrop() != 0){
                 ExperienceOrb xpOrb = new ExperienceOrb(level, player.getX(), player.getY(), player.getZ(), event.getExpToDrop() * 3);
                 level.addFreshEntity(xpOrb);
+            }
+        }
+        if (item.is(ItemRegistry.BARRIER_PICKAXE.get())) {
+            if(level.getBlockState(pos).getDestroySpeed(level, pos) < 0){
+                ItemStack drop = event.getState().getBlock().asItem().getDefaultInstance();
+                ItemEntity entityToSpawn = new ItemEntity(level, pos.getX() + 0.5D,pos.getY() + 0.5D,pos.getZ() + 0.5D, drop);
+                entityToSpawn.setPickUpDelay(10);
+                event.getLevel().addFreshEntity(entityToSpawn);
             }
         }
         if (item.is(ItemRegistry.CHAINSAW.get())) {

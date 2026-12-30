@@ -1,5 +1,8 @@
 package com.starmeow.smc.mixin;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.starmeow.smc.helper.CuriosHelper;
 import com.starmeow.smc.helper.EntityHelper;
+import com.starmeow.smc.init.ItemRegistry;
 import com.starmeow.smc.init.PotionEffectRegistry;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,14 +37,14 @@ public abstract class EntityMixin {
       if (!(entity instanceof LivingEntity living)) {
         return;
       }
-      
+
       // HACK illaujaq: Fix #8.
       final boolean hasEffect = Objects.nonNull(living.getActiveEffectsMap()) &&
           living.hasEffect(PotionEffectRegistry.OCEAN_AVATAR.get());
       if (!hasEffect) {
         return;
       }
-      
+
       if(living instanceof Player player){
         if(player.isSwimming()){
           cir.setReturnValue(true);
@@ -57,5 +60,27 @@ public abstract class EntityMixin {
         if(entity instanceof LivingEntity living && living.hasEffect(PotionEffectRegistry.OCEAN_AVATAR.get())){
             cir.setReturnValue(true);
         }
+    }
+
+    @ModifyExpressionValue(
+        method = "collide",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/Entity;getStepHeight()F",
+            remap = false
+        )
+    )
+    private float smc$restoreStepHeight(float original) {
+        Entity self = (Entity) (Object) this;
+        if (!(self instanceof Player player)) {
+            return original;
+        }
+        if (CuriosHelper.hasCharm(
+            player, ItemRegistry.FROSTIUM_SHACKLES.get())) {
+
+            return Math.min(original, 0.6F);
+        }
+
+        return original;
     }
 }

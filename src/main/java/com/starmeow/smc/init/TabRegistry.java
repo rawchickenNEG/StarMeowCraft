@@ -353,6 +353,7 @@ public class TabRegistry {
                 output.accept(ItemRegistry.RAINBOW_BOW.get());
 
                 output.accept(ItemRegistry.SALT_FISH_SWORD.get());
+                output.accept(ItemRegistry.SALMON_SWORD.get());
 
                 output.accept(ItemRegistry.SWISS_ARMY_KNIFE.get());
                 output.accept(ItemRegistry.DIAMOND_SWISS_ARMY_KNIFE.get());
@@ -406,6 +407,7 @@ public class TabRegistry {
                 output.accept(ItemRegistry.EMPERORS_NEW_SWORD.get());
                 output.accept(ItemRegistry.SUGARCANE_ROD.get());
                 output.accept(ItemRegistry.RUYI_JINGU_BANG.get());
+                output.accept(ItemRegistry.BARRIER_PICKAXE.get());
 
                 //饰品
                 output.accept(ItemRegistry.DIVINE_WING.get());

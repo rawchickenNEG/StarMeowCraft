@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "1": {
+      "item": "minecraft:salmon"
+    },
+    "2": {
+      "item": "minecraft:conduit"
+    },
+    "3": {
+      "item": "smc:salt_fish_block"
+    },
+    "4": {
+      "item": "smc:salt_fish_sword"
+    }
+  },
+  "pattern": [
+    "121",
+    "131",
+    "141"
+  ],
+  "result": {
+    "item": "smc:salmon_sword"
+  },
+  "show_notification": true
+}

@@ -1,5 +1,11 @@
 SMC 1.20.1 Changelog
 
+-1.2.5
+    Add Salmon Sword.
+    Add Barrier Pickaxe.
+    Change Mini Bedrock item be invincible in the world.
+    Change description of Frostium Sword and Frostium Axe.
+    Fix Frostium Shackle modify step height not working issue.
 -1.2.4
     Fix block property out of bound issue when harvesting crops which the min age stage is not 0.
     Fix applying Peace effect incorrectly issue when mob select target.

@@ -89,16 +89,4 @@ public abstract class LivingEntityMixin {
         }
         ci.cancel();
     }
-
-    @Inject(
-            method = "getAttributeValue(Lnet/minecraft/world/entity/ai/attributes/Attribute;)D",
-            at = @At("RETURN"),
-            cancellable = true
-    )
-    private void smc$restoreAttributeValue(Attribute attribute, CallbackInfoReturnable<Float> cir) {
-        LivingEntity self = (LivingEntity)(Object)this;
-        if(CuriosHelper.hasCharm(self, ItemRegistry.FROSTIUM_SHACKLES.get()) && attribute == ForgeMod.STEP_HEIGHT_ADDITION.get()){
-            cir.setReturnValue((float)self.getAttributeBaseValue(ForgeMod.STEP_HEIGHT_ADDITION.get()));
-        }
-    }
 }

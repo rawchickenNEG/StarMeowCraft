@@ -474,6 +474,8 @@
   "item.smc.automatic_device": "Automatic Device",
   "item.smc.doppelganger": "Doppelganger",
   "item.smc.poke_ball": "Poké Ball",
+  "item.smc.salmon_sword": "The Real Salt Fish Sword",
+  "item.smc.barrier_pickaxe": "The Barrier Breaker",
 
   "item.smc.easter_bunny_egg": "Easter Bunny Egg",
   "item.smc.fried_easter_bunny_egg": "Fried Easter Bunny Egg",
@@ -591,7 +593,7 @@
   "tooltip.smc.command_block_wand_1": "Creative Mode: Applying loot table for containers and suspicious blocks by Shift + Right Click after change the item name.",
   "tooltip.smc.golden_carrot_pickaxe": "Has chance to recover your food level when breaking blocks.",
   "tooltip.smc.golden_carrot_pickaxe_1": "Providing Night Vision effect when holding.",
-  "tooltip.smc.frostium_sword": "Freeze the target, deal double damage to fire immune and water sensitive entities.",
+  "tooltip.smc.frostium_sword": "Apply Freeze effect to the target, deal double damage to fire immune and water sensitive entities.",
   "tooltip.smc.frostium_axe": "Deal double damage and unfreeze to frozen entities.",
   "tooltip.smc.frostium_pickaxe": "Freeze all fluid blocks near by destroyed block and has faster destroy speed on Obsidian Block.",
   "tooltip.smc.frostium_helmet": "Provides Night Vision when equipped.",
@@ -792,6 +794,9 @@
   "tooltip.smc.poke_ball": "Can capture and release living entity.",
   "tooltip.smc.poke_ball_1": "Captured: ",
   "tooltip.smc.poke_ball_empty": "None",
+  "tooltip.smc.salmon_sword": "Apply Freeze effect to the target, deal double damage and unfreeze the frozen entities.",
+  "tooltip.smc.salmon_sword_1": "If target's health under %s%s, execute it instantly.",
+  "tooltip.smc.barrier_pickaxe": "Unbreakable pickaxe, break blocks instantly even it's unbreakable!",
 
   "tooltip.smc.frostium_shackles": "Remove all extra step height, can absorb Anvil to decrease your moving speed, increase your knock back resistance and armor.",
   "tooltip.smc.frostium_shackles_0": "Absorbed Anvil Count: %s",

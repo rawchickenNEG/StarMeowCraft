@@ -113,6 +113,12 @@ public class Config
     public static final String TODAYS_MENU = "TodaysMenu";
     public static final String WANTED_LIST = "WantedList";
     public static final String FROSTIUM_SHACKLE = "FrostiumShackle";
+    public static final String SALMON_SWORD = "SalmonSword";
+    public static ForgeConfigSpec.DoubleValue SALMON_SWORD_PERCENTAGE;
+    public static ForgeConfigSpec.BooleanValue SALMON_SWORD_ABILITY;
+    public static final String BARRIER_PICKAXE = "BarrierPickaxe";
+    public static ForgeConfigSpec.BooleanValue BARRIER_PICKAXE_BLOCKENTITY;
+
     public static ForgeConfigSpec.IntValue SHACKLE_MAX_ABSORB;
     public static ForgeConfigSpec.DoubleValue SHACKLE_ARMOR_ADD;
     public static ForgeConfigSpec.DoubleValue SHACKLE_TOUGHNESS_ADD;
@@ -305,9 +311,17 @@ public class Config
         COFFEE_COOLDOWN = COMMON_BUILDER.comment("Define the cooldown of Java Coffee (in MC tick)")
                 .defineInRange("CoffeeCD", 200, 0, Integer.MAX_VALUE);
         COMMON_BUILDER.pop();
+
         COMMON_BUILDER.push(MCR_SWORD);
         MCR_DAMAGE_ABILITY = COMMON_BUILDER.comment("Whether to enable the all damage hit ability of MCr Sword (MCr Sword will apply all type of damage on the target).")
-                .define("MCrAllDamageAbility", false);
+            .define("MCrAllDamageAbility", false);
+        COMMON_BUILDER.pop();
+
+        COMMON_BUILDER.push(SALMON_SWORD);
+        SALMON_SWORD_PERCENTAGE = COMMON_BUILDER.comment("Define the remaining HP percentage that triggers the execution ability.")
+            .defineInRange("SalmonSwordPercentage", 0.25, 0.0, 1.0);
+        SALMON_SWORD_ABILITY = COMMON_BUILDER.comment("Whether to enable the all the execution ability of Salmon Sword.")
+            .define("SalmonSwordAbility", true);
         COMMON_BUILDER.pop();
 
         COMMON_BUILDER.push(CALIBUR);
@@ -354,6 +368,10 @@ public class Config
                 .defineInRange("BedrockPopRate", 128000, 0, Integer.MAX_VALUE);
         ENABLE_BEDROCK = COMMON_BUILDER.comment("Whether to enable the Mini Bedrock ability and obtaining.")
                 .define("EnableMiniBedrock", true);
+        COMMON_BUILDER.pop();
+        COMMON_BUILDER.push(BARRIER_PICKAXE);
+        BARRIER_PICKAXE_BLOCKENTITY = COMMON_BUILDER.comment("Whether to enable the Barrier Breaker breaks block which is unbreakable and has block entity (eg. Command Block, Structure Block).")
+            .define("EnableBreakOPBlocks", false);
         COMMON_BUILDER.pop();
         COMMON_BUILDER.push(VILLAGE_STRUCTURE);
         ENABLE_LATRINE = COMMON_BUILDER.comment("Whether to enable Latrine structures placing in Villages.")

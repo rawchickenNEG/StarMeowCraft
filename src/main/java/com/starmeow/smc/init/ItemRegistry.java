@@ -221,6 +221,9 @@ public class ItemRegistry {
             .alwaysEat().build())));
     public static final RegistryObject<Item> SALT_FISH_BLOCK = ITEMS.register("salt_fish_block", () -> new ItemNameBlockItem(BlockRegistry.SALT_FISH_BLOCK.get(), defaultBuilder().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> SALT_FISH_SWORD = ITEMS.register("salt_fish_sword", () -> new SaltFishSword(ItemTier.SALT_FISH, 2, -2.4F, defaultBuilder().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SALMON_SWORD = ITEMS.register("salmon_sword", () -> new SalmonSword(ItemTier.SALT_FISH, 5, -2.4F, defaultBuilder().rarity(Rarity.EPIC)));
+
+    public static final RegistryObject<Item> BARRIER_PICKAXE = ITEMS.register("barrier_pickaxe", () -> new BarrierPickaxeItem(ItemTier.CALIBUR, -10, -2.4F, defaultBuilder()));
 
     public static final RegistryObject<Item> FROSTIUM_INGOT = ITEMS.register("frostium_ingot", () -> new Item(defaultBuilder()));
     public static final RegistryObject<Item> FROST_EYE = ITEMS.register("frost_eye", () -> new Item(defaultBuilder().stacksTo(1).rarity(Rarity.UNCOMMON)));

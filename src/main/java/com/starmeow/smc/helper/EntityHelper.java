@@ -4,6 +4,7 @@ import com.starmeow.smc.config.Config;
 import com.starmeow.smc.entities.ThrownSwordEntity;
 import com.starmeow.smc.entities.projectiles.MeowBall;
 import com.starmeow.smc.entities.projectiles.SwordAura;
+import com.starmeow.smc.init.DamageTypeRegistry;
 import com.starmeow.smc.init.EnchantmentRegistry;
 import com.starmeow.smc.init.EntityTypeRegistry;
 import com.starmeow.smc.init.ItemRegistry;
@@ -12,6 +13,7 @@ import com.starmeow.smc.items.DoppelgangerItem;
 import com.starmeow.smc.items.Zenish;
 import com.starmeow.smc.mixin.LivingEntityInvoker;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -313,5 +315,26 @@ public class EntityHelper {
 
             living.level().addFreshEntity($$1);
         }
+    }
+
+    public static void execute(LivingEntity target, LivingEntity attacker) {
+        Level level = target.level();
+        if (!level.isClientSide() && target.isAlive()) {
+            level.playSound((Player)null, target.getX(), target.getY(), target.getZ(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.PLAYERS, 1F, 0.4F / level.getRandom().nextFloat() + 0.5F);
+            target.setLastHurtByMob(attacker);
+            target.setHealth(0.0F);
+            target.die(executionSource(target, attacker));
+        }
+    }
+
+    public static DamageSource executionSource(
+        LivingEntity target, Entity attacker) {
+
+        return new DamageSource(
+            target.level().registryAccess()
+                .registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(DamageTypeRegistry.EXECUTION),
+            attacker
+        );
     }
 }

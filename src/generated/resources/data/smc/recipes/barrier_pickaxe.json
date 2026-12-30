@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "1": {
+      "item": "minecraft:barrier"
+    },
+    "2": {
+      "item": "minecraft:structure_void"
+    }
+  },
+  "pattern": [
+    "111",
+    " 2 ",
+    " 2 "
+  ],
+  "result": {
+    "item": "smc:barrier_pickaxe"
+  },
+  "show_notification": true
+}

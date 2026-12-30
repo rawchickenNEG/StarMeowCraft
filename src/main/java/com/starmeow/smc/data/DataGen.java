@@ -306,7 +306,8 @@ public class DataGen {
                     ItemRegistry.MINT_TOMAHAWK_STEAK.get(),
                     ItemRegistry.EMPERORS_NEW_SWORD.get(),
                     ItemRegistry.GRAND_SWORD.get(),
-                    ItemRegistry.SAVAGE_SWORD.get()
+                    ItemRegistry.SAVAGE_SWORD.get(),
+                    ItemRegistry.BARRIER_PICKAXE.get()
             );
 
             for (Item o : listtools) {

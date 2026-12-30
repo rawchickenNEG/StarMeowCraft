@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "smc:mini_bedrock"
+    },
+    "2": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "pattern": [
+    "112",
+    "121",
+    "211"
+  ],
+  "result": {
+    "item": "minecraft:barrier"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "smc:item/salmon_sword_handheld"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "smc:item/salmon_sword_item"
+    },
+    "ground": {
+      "parent": "smc:item/salmon_sword_item"
+    },
+    "fixed": {
+      "parent": "smc:item/salmon_sword_item"
+    }
+  },
+  "textures": {
+    "layer0": "smc:item/salmon_sword_item"
+  }
+}

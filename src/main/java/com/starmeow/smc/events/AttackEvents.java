@@ -6,10 +6,7 @@ import com.starmeow.smc.entities.EasterBunny;
 import com.starmeow.smc.entities.SaltFish;
 import com.starmeow.smc.helper.CuriosHelper;
 import com.starmeow.smc.helper.EntityHelper;
-import com.starmeow.smc.init.ItemRegistry;
-import com.starmeow.smc.init.NetworkRegistry;
-import com.starmeow.smc.init.PotionEffectRegistry;
-import com.starmeow.smc.init.SoundRegistry;
+import com.starmeow.smc.init.*;
 import com.starmeow.smc.items.DevourSword;
 import com.starmeow.smc.items.DollItems;
 import com.starmeow.smc.items.FoxArmorItems;
@@ -214,6 +211,23 @@ public class AttackEvents {
                         entity.setTicksFrozen(0);
                     }
                 }
+                //尚方神剑
+                if (weapon.is(ItemRegistry.SALMON_SWORD.get())) {
+                    entity.addEffect(new MobEffectInstance(PotionEffectRegistry.FROST.get(), 100, 0));
+                    if (entity.getTicksFrozen() >= 100){
+                        event.setAmount(event.getAmount() * (float)(400 / 100));
+                        entity.setTicksFrozen(0);
+                    }
+                    if (Config.SALMON_SWORD_ABILITY.get()){
+                        if(entity.getHealth() / entity.getMaxHealth() <= Config.SALMON_SWORD_PERCENTAGE.get()){
+                            EntityHelper.execute(entity, attacker);
+                        }
+                    }
+                }
+                //命令之杖
+                if (weapon.is(ItemRegistry.COMMAND_BLOCK_WAND.get())) {
+                    EntityHelper.execute(entity, attacker);
+                }
                 //姬排串减攻
                 if (weapon.is(ItemRegistry.CHOP_KEBAB.get())) {
                     if(source instanceof Player player){
@@ -345,6 +359,14 @@ public class AttackEvents {
 
     public static boolean isValidWeapon(ItemStack stack) {
         return (stack.is(ItemRegistry.DEVOUR_SWORD.get()) && !DevourSword.hasZenishAbility(stack)) || stack.is(ItemRegistry.EXCALIBUR.get()) || stack.is(ItemRegistry.MEOWMERE.get());
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getSource().is(DamageTypeRegistry.EXECUTION)) {
+            event.setCanceled(false);
+            event.getEntity().setHealth(0.0F);
+        }
     }
 
     @SubscribeEvent
